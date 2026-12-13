@@ -55,6 +55,24 @@ uvicorn ecommerce_ops_agent.api:app --reload
 # 浏览器打开 http://127.0.0.1:8000/
 ```
 
+
+## 新前端（shadcn SPA）
+
+独立目录 `web/`。先启动后端，再启动前端：
+
+```powershell
+# 仓库根目录
+.venv\Scripts\activate
+uvicorn ecommerce_ops_agent.api:app --reload --port 8000
+
+# 另一终端
+cd web
+npm install
+npm run dev
+```
+
+浏览器打开 Vite 提示的地址（默认 `http://127.0.0.1:5173/`）。开发代理把 `/ask`、`/tickets`、`/traces`、`/analyses` 转到 `http://127.0.0.1:8000`。原生样例页仍由 `GET /` 返回 `static/index.html`。详见 `web/README.md`。
+
 ## 评测（只报告实测）
 
 ```bash
@@ -78,7 +96,8 @@ python scripts/archive_failures.py --query-report eval/query_eval.official.dev.a
 ## 目录结构
 
 - `src/ecommerce_ops_agent/` 应用代码（问数、分析、审批执行、API）
-- `static/index.html` 本地开发界面
+- `web/` 独立前端（Vite + React + shadcn；开发代理调用后端）
+- `static/index.html` 原生样例页（新前端验收前保留；`GET /` 仍返回它）
 - `config/metrics.yaml` 口径目录；`config/forbidden_terms.yaml` 禁止维度；`config/prompt_versions.yaml` 提示词版本元数据
 - `sql/` 角色、schema、视图、merchant、agent_ops
 - `scripts/` 初始化、导入、问数评测、分析执行评测、失败归档

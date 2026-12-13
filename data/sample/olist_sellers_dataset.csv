@@ -1,0 +1,4 @@
+seller_id,seller_zip_code_prefix,seller_city,seller_state
+sample_s1,01000,sao paulo,SP
+sample_s2,20000,rio de janeiro,RJ
+sample_s3,80000,curitiba,PR

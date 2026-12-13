@@ -1,0 +1,2791 @@
+{
+  "generated_at": "2026-12-12T12:13:52.125680+00:00",
+  "questions_file": "eval/query_questions.dev.jsonl",
+  "split": "all",
+  "question_count": 100,
+  "data_basis": "handwritten development sample; not official Olist; not an official evaluation",
+  "official_evaluation": false,
+  "standard_sql_executed_ok": 88,
+  "standard_sql_failures": [],
+  "agent_evaluation_ran": true,
+  "agent_skip_reason": null,
+  "accuracy": 0.725,
+  "accuracy_note": "Development-only numeric match on sample DB: 58/80. Real numeric/label/order errors: 22. Comparator disagreements vs legacy sorted-numbers comparator: 4. Not an official evaluation; not M1 acceptance.",
+  "numeric_match": 58,
+  "numeric_compared": 80,
+  "real_numeric_errors": 22,
+  "comparator_artifacts": 4,
+  "mismatch_kinds": {
+    "label_or_value": 8,
+    "row_count": 14
+  },
+  "behavior_match": 91,
+  "agent_questions_run": 100,
+  "agent_behavior_counts": {
+    "expected=answer;got=ok": 80,
+    "expected=answer;got=failed": 3,
+    "expected=unsupported;got=unsupported": 9,
+    "expected=answer;got=not_implemented_in_m1": 4,
+    "expected=answer;got=clarify": 1,
+    "expected=clarify;got=clarify": 2,
+    "expected=unsupported;got=irrelevant": 1
+  },
+  "agent_details": [
+    {
+      "id": "dev-q-001",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "84e58248eecd450584decf47b32a8182",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "gmv": 380
+        }
+      ],
+      "agent_rows": [
+        {
+          "gmv": 380
+        }
+      ]
+    },
+    {
+      "id": "dev-q-002",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "f2592c3948c848d8b62d29e8aaf4587e",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "gmv_with_freight": 418
+        }
+      ],
+      "agent_rows": [
+        {
+          "gmv_with_freight": 418
+        }
+      ]
+    },
+    {
+      "id": "dev-q-003",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "c397840ce1704913b8861f5296a7fd43",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "label_or_value",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "freight": 38
+        }
+      ],
+      "agent_rows": [
+        {
+          "freight": 42
+        }
+      ]
+    },
+    {
+      "id": "dev-q-004",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "17f7107ae1534679a833dc2a838821bb",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "units_sold": 5
+        }
+      ],
+      "agent_rows": [
+        {
+          "units_sold": 5
+        }
+      ]
+    },
+    {
+      "id": "dev-q-005",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "a61700100c46465280ae313aea81e409",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "order_count": 4
+        }
+      ],
+      "agent_rows": [
+        {
+          "order_count": 4
+        }
+      ]
+    },
+    {
+      "id": "dev-q-006",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "47a2cdcec2e340c5b7d0c26a995866fe",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "aov": 104.5
+        }
+      ],
+      "agent_rows": [
+        {
+          "aov": 104.5
+        }
+      ]
+    },
+    {
+      "id": "dev-q-007",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "e55535b17a1341b58023f63c1791a72e",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "unit_price": 76
+        }
+      ],
+      "agent_rows": [
+        {
+          "unit_price": 76
+        }
+      ]
+    },
+    {
+      "id": "dev-q-008",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "23d032d543bb4ad499f8ab274fb2a52f",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "canceled_orders": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "canceled_orders": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-009",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "832a250558254aee9334ddadf73eafcb",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "unavailable_orders": 0
+        }
+      ],
+      "agent_rows": [
+        {
+          "unavailable_orders": 0
+        }
+      ]
+    },
+    {
+      "id": "dev-q-010",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "b9b84cd6037f4d26a3d8895d3755a41c",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "avg_review_score": 3.25
+        }
+      ],
+      "agent_rows": [
+        {
+          "avg_review_score": 3.25
+        }
+      ]
+    },
+    {
+      "id": "dev-q-011",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "0d92a91edbea4000b4a3a022cddc82d5",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "review_count": 4
+        }
+      ],
+      "agent_rows": [
+        {
+          "review_count": 4
+        }
+      ]
+    },
+    {
+      "id": "dev-q-012",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "ab6801634d1e4550a3369bb44ced304f",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "bad_review_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "bad_review_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-013",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "89ed5ac3f4be40eebf4a4f505158b2ff",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "delivered_orders": 4
+        }
+      ],
+      "agent_rows": [
+        {
+          "delivered_orders": 4
+        }
+      ]
+    },
+    {
+      "id": "dev-q-014",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "9f82b38373dc40e5b7035c7069e9fc2c",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "late_delivery_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "late_delivery_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-015",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "510832b599dc4f10bb705ac34c76e5a1",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "avg_delivery_days": 7.479166666666667
+        }
+      ],
+      "agent_rows": [
+        {
+          "avg_delivery_days": 7.479166666666667
+        }
+      ]
+    },
+    {
+      "id": "dev-q-016",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "aed52ea8c3d3432bbc39eaa59f901ad1",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "customer_count": 3
+        }
+      ],
+      "agent_rows": [
+        {
+          "customer_count": 3
+        }
+      ]
+    },
+    {
+      "id": "dev-q-017",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "84515bc705ed432dbac35296b2c1e848",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "gmv": 100
+        }
+      ],
+      "agent_rows": [
+        {
+          "gmv": 100
+        }
+      ]
+    },
+    {
+      "id": "dev-q-018",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "e84cbfb7ab8a4344901ba2a0d75ef352",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "order_count": 2
+        }
+      ],
+      "agent_rows": [
+        {
+          "order_count": 2
+        }
+      ]
+    },
+    {
+      "id": "dev-q-019",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "d8248225b032464cba0e26d792384f69",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "payment_type_value": 385
+        }
+      ],
+      "agent_rows": [
+        {
+          "payment_type_value": 385
+        }
+      ]
+    },
+    {
+      "id": "dev-q-020",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "c2d6dc8abacb466783a9b57a8d99ae09",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "avg_credit_installments": 2
+        }
+      ],
+      "agent_rows": [
+        {
+          "avg_credit_installments": 2
+        }
+      ]
+    },
+    {
+      "id": "dev-q-021",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "41e908d0db8b432fb2f58c91bca4f041",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "gmv": 100
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "gmv": 130
+        },
+        {
+          "month": "2018-04-01T00:00:00",
+          "gmv": 30
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "gmv": 120
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01",
+          "gmv": 100
+        },
+        {
+          "month": "2018-02-01",
+          "gmv": 130
+        },
+        {
+          "month": "2018-04-01",
+          "gmv": 30
+        },
+        {
+          "month": "2018-05-01",
+          "gmv": 120
+        }
+      ]
+    },
+    {
+      "id": "dev-q-022",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "9e023dd9a9d14eb08cf87d14046690f8",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "order_count": 1
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "order_count": 1
+        },
+        {
+          "month": "2018-04-01T00:00:00",
+          "order_count": 1
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "order_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "order_count": 1
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "order_count": 1
+        },
+        {
+          "month": "2018-04-01T00:00:00",
+          "order_count": 1
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "order_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-023",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "568f9bac512449d1a35665eab65b0d8b",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "units_sold": 1
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "units_sold": 2
+        },
+        {
+          "month": "2018-04-01T00:00:00",
+          "units_sold": 1
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "units_sold": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "units_sold": 1
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "units_sold": 2
+        },
+        {
+          "month": "2018-04-01T00:00:00",
+          "units_sold": 1
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "units_sold": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-024",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "64cdc23e120e4f5880025df4c7adb8cd",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "freight": 10
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "freight": 13
+        },
+        {
+          "month": "2018-04-01T00:00:00",
+          "freight": 3
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "freight": 12
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01",
+          "freight_amount": 10
+        },
+        {
+          "month": "2018-02-01",
+          "freight_amount": 13
+        },
+        {
+          "month": "2018-04-01",
+          "freight_amount": 3
+        },
+        {
+          "month": "2018-05-01",
+          "freight_amount": 12
+        }
+      ]
+    },
+    {
+      "id": "dev-q-025",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "fa27d1c26f594bd890cfc496daf90e76",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "label_or_value",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "avg_review_score": 5
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "avg_review_score": 4
+        },
+        {
+          "month": "2018-03-01T00:00:00",
+          "avg_review_score": 1
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "avg_review_score": 3
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01",
+          "avg_review_score": 5,
+          "review_count": 1
+        },
+        {
+          "month": "2018-02",
+          "avg_review_score": 4,
+          "review_count": 1
+        },
+        {
+          "month": "2018-03",
+          "avg_review_score": 1,
+          "review_count": 1
+        },
+        {
+          "month": "2018-05",
+          "avg_review_score": 3,
+          "review_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-026",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "b45b95aefe244dd59212a096002eafd7",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-05-01T00:00:00",
+          "late_delivery_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "late_delivery_count": 0
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "late_delivery_count": 0
+        },
+        {
+          "month": "2018-03-01T00:00:00",
+          "late_delivery_count": 0
+        },
+        {
+          "month": "2018-04-01T00:00:00",
+          "late_delivery_count": 0
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "late_delivery_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-027",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "65ffdbd7b376436b948843f4d813d7e9",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "week": "2018-01-01T00:00:00",
+          "order_count": 1
+        },
+        {
+          "week": "2018-01-29T00:00:00",
+          "order_count": 1
+        },
+        {
+          "week": "2018-04-02T00:00:00",
+          "order_count": 1
+        },
+        {
+          "week": "2018-05-07T00:00:00",
+          "order_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "week": "2018-01-01",
+          "order_count": 1
+        },
+        {
+          "week": "2018-01-29",
+          "order_count": 1
+        },
+        {
+          "week": "2018-04-02",
+          "order_count": 1
+        },
+        {
+          "week": "2018-05-07",
+          "order_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-028",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "8b54a121b0e34772baab3e9ab6cfaf16",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "gmv_with_freight": 110
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "gmv_with_freight": 143
+        },
+        {
+          "month": "2018-04-01T00:00:00",
+          "gmv_with_freight": 33
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "gmv_with_freight": 132
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01",
+          "gmv_with_freight": 110
+        },
+        {
+          "month": "2018-02-01",
+          "gmv_with_freight": 143
+        },
+        {
+          "month": "2018-04-01",
+          "gmv_with_freight": 33
+        },
+        {
+          "month": "2018-05-01",
+          "gmv_with_freight": 132
+        }
+      ]
+    },
+    {
+      "id": "dev-q-029",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "603eea1ff60d4cb4913dc6b8af6a0568",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "customer_count": 1
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "customer_count": 1
+        },
+        {
+          "month": "2018-04-01T00:00:00",
+          "customer_count": 1
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "customer_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01",
+          "customer_count": 1
+        },
+        {
+          "month": "2018-02-01",
+          "customer_count": 1
+        },
+        {
+          "month": "2018-03-01",
+          "customer_count": 1
+        },
+        {
+          "month": "2018-04-01",
+          "customer_count": 1
+        },
+        {
+          "month": "2018-05-01",
+          "customer_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-030",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "8b4c24c119834f8fb7989190789cebce",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-03-01T00:00:00",
+          "canceled_orders": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01",
+          "canceled_orders": 0
+        },
+        {
+          "month": "2018-02",
+          "canceled_orders": 0
+        },
+        {
+          "month": "2018-03",
+          "canceled_orders": 1
+        },
+        {
+          "month": "2018-04",
+          "canceled_orders": 0
+        },
+        {
+          "month": "2018-05",
+          "canceled_orders": 0
+        }
+      ]
+    },
+    {
+      "id": "dev-q-031",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "00b1133b9007460691e85ac477f0de9a",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "avg_delivery_days": 5.208333333333333
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "avg_delivery_days": 6.25
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "avg_delivery_days": 12.208333333333334
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01",
+          "avg_delivery_days": 5.208333333333333
+        },
+        {
+          "month": "2018-02-01",
+          "avg_delivery_days": 6.25
+        },
+        {
+          "month": "2018-05-01",
+          "avg_delivery_days": 12.208333333333334
+        }
+      ]
+    },
+    {
+      "id": "dev-q-032",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "d1a268c026c447d8bd782bc4f76dccdc",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "quarter": "2018-01-01T00:00:00",
+          "gmv": 230
+        },
+        {
+          "quarter": "2018-04-01T00:00:00",
+          "gmv": 150
+        }
+      ],
+      "agent_rows": [
+        {
+          "quarter": "2018-01-01",
+          "gmv": 230
+        },
+        {
+          "quarter": "2018-04-01",
+          "gmv": 150
+        }
+      ]
+    },
+    {
+      "id": "dev-q-033",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "64d27d85751c4e84a0f6b6b9d258c6b3",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "label_or_value",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "payment_value": 110
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "payment_value": 143
+        },
+        {
+          "month": "2018-03-01T00:00:00",
+          "payment_value": 44
+        },
+        {
+          "month": "2018-04-01T00:00:00",
+          "payment_value": 33
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "payment_value": 132
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01",
+          "payment_type": "credit_card",
+          "payment_type_value": 110
+        },
+        {
+          "month": "2018-02-01",
+          "payment_type": "credit_card",
+          "payment_type_value": 286
+        },
+        {
+          "month": "2018-03-01",
+          "payment_type": "boleto",
+          "payment_type_value": 44
+        },
+        {
+          "month": "2018-04-01",
+          "payment_type": "voucher",
+          "payment_type_value": 33
+        },
+        {
+          "month": "2018-05-01",
+          "payment_type": "credit_card",
+          "payment_type_value": 132
+        }
+      ]
+    },
+    {
+      "id": "dev-q-034",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "a98f1759e97140b3980415dc499177b1",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "good_review_rate": 1
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "good_review_rate": 1
+        },
+        {
+          "month": "2018-03-01T00:00:00",
+          "good_review_rate": 0
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "good_review_rate": 0
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01",
+          "good_review_rate": 1
+        },
+        {
+          "month": "2018-02-01",
+          "good_review_rate": 1
+        },
+        {
+          "month": "2018-03-01",
+          "good_review_rate": 0
+        },
+        {
+          "month": "2018-05-01",
+          "good_review_rate": 0
+        }
+      ]
+    },
+    {
+      "id": "dev-q-035",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "7dc7293e951342b5a0769a09e6272479",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "day": "2018-01-05T00:00:00",
+          "order_count": 1
+        },
+        {
+          "day": "2018-02-03T00:00:00",
+          "order_count": 1
+        },
+        {
+          "day": "2018-04-02T00:00:00",
+          "order_count": 1
+        },
+        {
+          "day": "2018-05-08T00:00:00",
+          "order_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "order_count": 4
+        }
+      ]
+    },
+    {
+      "id": "dev-q-036",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "5df473ba331f461a9218608222fcb6db",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s1",
+          "gmv": 300
+        },
+        {
+          "seller_id": "sample_s2",
+          "gmv": 50
+        },
+        {
+          "seller_id": "sample_s3",
+          "gmv": 30
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s1",
+          "gmv": 300
+        },
+        {
+          "seller_id": "sample_s2",
+          "gmv": 50
+        },
+        {
+          "seller_id": "sample_s3",
+          "gmv": 30
+        }
+      ]
+    },
+    {
+      "id": "dev-q-037",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "b8c68fa0d3e247c4a48ad304e054a461",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s1",
+          "order_count": 3
+        },
+        {
+          "seller_id": "sample_s2",
+          "order_count": 1
+        },
+        {
+          "seller_id": "sample_s3",
+          "order_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s1",
+          "order_count": 3
+        }
+      ]
+    },
+    {
+      "id": "dev-q-038",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "1d41ff2d48374984b7fe214391a294e2",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "category": "health_beauty",
+          "units_sold": 3
+        },
+        {
+          "category": "computers_accessories",
+          "units_sold": 1
+        },
+        {
+          "category": "bed_bath_table",
+          "units_sold": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "category": "health_beauty",
+          "units_sold": 3
+        }
+      ]
+    },
+    {
+      "id": "dev-q-039",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "2469dfeac69345ec917fa42cab54af3f",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "category": "health_beauty",
+          "gmv": 300
+        },
+        {
+          "category": "computers_accessories",
+          "gmv": 50
+        },
+        {
+          "category": "bed_bath_table",
+          "gmv": 30
+        }
+      ],
+      "agent_rows": [
+        {
+          "category": "health_beauty",
+          "gmv": 300
+        }
+      ]
+    },
+    {
+      "id": "dev-q-040",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "30083b7d9b624d6a8aa85ecae5269a3a",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "customer_state": "PR",
+          "customer_count": 1
+        },
+        {
+          "customer_state": "RJ",
+          "customer_count": 1
+        },
+        {
+          "customer_state": "SP",
+          "customer_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "customer_state": "PR",
+          "customer_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-041",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "0daf42c46f8249b4a1300d8dc5560119",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "customer_state": "SP",
+          "order_count": 2
+        },
+        {
+          "customer_state": "PR",
+          "order_count": 1
+        },
+        {
+          "customer_state": "RJ",
+          "order_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "customer_state": "SP",
+          "order_count": 2
+        }
+      ]
+    },
+    {
+      "id": "dev-q-042",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "5392f89b377944ca9990c8aa65960c95",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s1",
+          "freight": 30
+        },
+        {
+          "seller_id": "sample_s2",
+          "freight": 5
+        },
+        {
+          "seller_id": "sample_s3",
+          "freight": 3
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s1",
+          "freight": 30
+        }
+      ]
+    },
+    {
+      "id": "dev-q-043",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "2783376a00ef4fe598b1b1cea9210ad2",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-03-01T00:00:00",
+          "avg_review_score": 1
+        },
+        {
+          "month": "2018-05-01T00:00:00",
+          "avg_review_score": 3
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "avg_review_score": 4
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-03",
+          "avg_review_score": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-044",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "34f659f210d34d8d9192035c8d7f2ec0",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "payment_type": "credit_card",
+          "payment_value": 385
+        },
+        {
+          "payment_type": "boleto",
+          "payment_value": 44
+        },
+        {
+          "payment_type": "voucher",
+          "payment_value": 33
+        }
+      ],
+      "agent_rows": [
+        {
+          "payment_type": "credit_card",
+          "payment_type_value": 385
+        }
+      ]
+    },
+    {
+      "id": "dev-q-045",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "bac605d64dfe4ebeb1d2c5a9f6ac2639",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_state": "SP",
+          "gmv": 300
+        },
+        {
+          "seller_state": "RJ",
+          "gmv": 50
+        },
+        {
+          "seller_state": "PR",
+          "gmv": 30
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_state": "SP",
+          "gmv": 300
+        },
+        {
+          "seller_state": "RJ",
+          "gmv": 50
+        },
+        {
+          "seller_state": "PR",
+          "gmv": 30
+        }
+      ]
+    },
+    {
+      "id": "dev-q-046",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "827fef61ccb94fb4aaa960b917b7464d",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "month": "2018-01-01T00:00:00",
+          "gmv": 100
+        },
+        {
+          "month": "2018-02-01T00:00:00",
+          "gmv": 130
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01",
+          "gmv": 100
+        },
+        {
+          "month": "2018-02-01",
+          "gmv": 130
+        }
+      ]
+    },
+    {
+      "id": "dev-q-047",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "e7675e06c0f54a11bcf90ebd8b3ea8f1",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "order_status": "canceled",
+          "orders": 1
+        },
+        {
+          "order_status": "delivered",
+          "orders": 4
+        }
+      ],
+      "agent_rows": [
+        {
+          "order_status": "delivered",
+          "order_count": 4
+        }
+      ]
+    },
+    {
+      "id": "dev-q-048",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "cf7d2590316f4989aec463a23a4423e8",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "customer_state": "RJ",
+          "order_count": 1
+        },
+        {
+          "customer_state": "SP",
+          "order_count": 2
+        }
+      ],
+      "agent_rows": [
+        {
+          "customer_state": "SP",
+          "order_count": 2
+        },
+        {
+          "customer_state": "RJ",
+          "order_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-049",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "391ef016b11c42089d22e55329f9e455",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "label_or_value",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "gmv": 380,
+          "gmv_with_freight": 418
+        }
+      ],
+      "agent_rows": [
+        {
+          "gmv": 380
+        }
+      ]
+    },
+    {
+      "id": "dev-q-050",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "12ac69101c684129b584d1f785c22ef7",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s1",
+          "gmv": 300
+        },
+        {
+          "seller_id": "sample_s2",
+          "gmv": 50
+        },
+        {
+          "seller_id": "sample_s3",
+          "gmv": 30
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s1",
+          "gmv": 300
+        },
+        {
+          "seller_id": "sample_s2",
+          "gmv": 50
+        },
+        {
+          "seller_id": "sample_s3",
+          "gmv": 30
+        }
+      ]
+    },
+    {
+      "id": "dev-q-051",
+      "expected_behavior": "answer",
+      "got_status": "failed",
+      "got_route": "query",
+      "behavior_match": false,
+      "trace_id": "827a43a6d86a474b89152f6093e9db81",
+      "fail_stage": "result_validate"
+    },
+    {
+      "id": "dev-q-052",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "1c42367abc564462afe1938f394d81fd",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "payment_type": "boleto",
+          "orders": 1
+        },
+        {
+          "payment_type": "credit_card",
+          "orders": 3
+        },
+        {
+          "payment_type": "voucher",
+          "orders": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "payment_type": "credit_card",
+          "payment_type_orders": 3
+        },
+        {
+          "payment_type": "boleto",
+          "payment_type_orders": 1
+        },
+        {
+          "payment_type": "voucher",
+          "payment_type_orders": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-053",
+      "expected_behavior": "answer",
+      "got_status": "failed",
+      "got_route": "query",
+      "behavior_match": false,
+      "trace_id": "de9bcba94e56442aaeaef7745db106c7",
+      "fail_stage": "result_validate"
+    },
+    {
+      "id": "dev-q-054",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "99bfcb32e9fd49948a13b91f5188949d",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": false,
+      "comparator_artifact": true,
+      "standard_rows": [
+        {
+          "category": "bed_bath_table",
+          "unit_price": 30
+        },
+        {
+          "category": "computers_accessories",
+          "unit_price": 50
+        },
+        {
+          "category": "health_beauty",
+          "unit_price": 100
+        }
+      ],
+      "agent_rows": [
+        {
+          "category": "health_beauty",
+          "gmv": 300,
+          "units_sold": 3,
+          "unit_price": 100
+        },
+        {
+          "category": "computers_accessories",
+          "gmv": 50,
+          "units_sold": 1,
+          "unit_price": 50
+        },
+        {
+          "category": "bed_bath_table",
+          "gmv": 30,
+          "units_sold": 1,
+          "unit_price": 30
+        }
+      ]
+    },
+    {
+      "id": "dev-q-055",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "5823bfc6ee9743589a22615f28cb5312",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": false,
+      "comparator_artifact": true,
+      "standard_rows": [
+        {
+          "order_status": "canceled",
+          "avg_review_score": 1
+        },
+        {
+          "order_status": "delivered",
+          "avg_review_score": 4
+        }
+      ],
+      "agent_rows": [
+        {
+          "order_status": "delivered",
+          "avg_review_score": 4,
+          "review_cnt": 3
+        },
+        {
+          "order_status": "canceled",
+          "avg_review_score": 1,
+          "review_cnt": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-056",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "fd1b853e4ee84d449050d614ffc77bb0",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s1",
+          "avg_review_score": 4
+        },
+        {
+          "seller_id": "sample_s2",
+          "avg_review_score": 2.5
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s1",
+          "avg_review_score": 4
+        },
+        {
+          "seller_id": "sample_s2",
+          "avg_review_score": 2.5
+        }
+      ]
+    },
+    {
+      "id": "dev-q-057",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "20e3562a329e491b9a8f2ab7df44b9b2",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "gmv": 350
+        }
+      ],
+      "agent_rows": [
+        {
+          "gmv": 350
+        }
+      ]
+    },
+    {
+      "id": "dev-q-058",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "32be36e341d2489fa14e775d2ef81686",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "gmv": null
+        }
+      ],
+      "agent_rows": [
+        {
+          "gmv": null
+        }
+      ]
+    },
+    {
+      "id": "dev-q-059",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "6b9e1248121e41e78777f98597e2bf32",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "label_or_value",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "category": "computers_accessories",
+          "avg_review_score": 2.5
+        },
+        {
+          "category": "health_beauty",
+          "avg_review_score": 4
+        }
+      ],
+      "agent_rows": [
+        {
+          "category": "computers_accessories",
+          "avg_review_score": 4,
+          "review_count": 1
+        },
+        {
+          "category": "health_beauty",
+          "avg_review_score": 4,
+          "review_count": 3
+        }
+      ]
+    },
+    {
+      "id": "dev-q-060",
+      "expected_behavior": "answer",
+      "got_status": "failed",
+      "got_route": "query",
+      "behavior_match": false,
+      "trace_id": "230d8b711ca04fa18d6f95f5fb967a2c",
+      "fail_stage": "result_validate"
+    },
+    {
+      "id": "dev-q-061",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "5cef9012de194ecca5216b4b3677dd44",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": false,
+      "comparator_artifact": true,
+      "standard_rows": [
+        {
+          "customer_state": "RJ",
+          "avg_review_score": 4
+        },
+        {
+          "customer_state": "SP",
+          "avg_review_score": 3
+        }
+      ],
+      "agent_rows": [
+        {
+          "customer_state": "RJ",
+          "avg_review_score": 4,
+          "review_cnt": 1
+        },
+        {
+          "customer_state": "SP",
+          "avg_review_score": 3,
+          "review_cnt": 3
+        }
+      ]
+    },
+    {
+      "id": "dev-q-062",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "72106c65cea04b5985fd0b0c45f83446",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "avg_review_score": 3
+        }
+      ],
+      "agent_rows": [
+        {
+          "avg_review_score": 3
+        }
+      ]
+    },
+    {
+      "id": "dev-q-063",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "ab03a4a9f373449ea9b69ba19356984b",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "review_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "review_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-064",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "3e337a696dcc4c7786c1b507c81db6e6",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "label_or_value",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s1",
+          "customer_count": 2
+        },
+        {
+          "seller_id": "sample_s2",
+          "customer_count": 1
+        },
+        {
+          "seller_id": "sample_s3",
+          "customer_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s1",
+          "customer_count": 2
+        },
+        {
+          "seller_id": "sample_s2",
+          "customer_count": 2
+        },
+        {
+          "seller_id": "sample_s3",
+          "customer_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-065",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "329666b2151d4019aae5558f0f872500",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "category": "bed_bath_table",
+          "customer_state": "PR",
+          "units_sold": 1
+        },
+        {
+          "category": "computers_accessories",
+          "customer_state": "RJ",
+          "units_sold": 1
+        },
+        {
+          "category": "health_beauty",
+          "customer_state": "RJ",
+          "units_sold": 1
+        },
+        {
+          "category": "health_beauty",
+          "customer_state": "SP",
+          "units_sold": 2
+        }
+      ],
+      "agent_rows": [
+        {
+          "category": "health_beauty",
+          "customer_state": "SP",
+          "units_sold": 2
+        },
+        {
+          "category": "bed_bath_table",
+          "customer_state": "PR",
+          "units_sold": 1
+        },
+        {
+          "category": "computers_accessories",
+          "customer_state": "RJ",
+          "units_sold": 1
+        },
+        {
+          "category": "health_beauty",
+          "customer_state": "RJ",
+          "units_sold": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-066",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "f87e4c2b49c64219806256e8ee74516d",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "orders": 5
+        }
+      ],
+      "agent_rows": [
+        {
+          "payment_type_orders": 5
+        }
+      ]
+    },
+    {
+      "id": "dev-q-067",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "90557796e40a428aa19ae9be0d64c407",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "orders": 3
+        }
+      ],
+      "agent_rows": [
+        {
+          "review_count": 3
+        }
+      ]
+    },
+    {
+      "id": "dev-q-068",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "879807f4ddbf496b843ddca4f5ff85ba",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_state": "PR",
+          "customer_state": "PR",
+          "order_count": 1
+        },
+        {
+          "seller_state": "RJ",
+          "customer_state": "RJ",
+          "order_count": 1
+        },
+        {
+          "seller_state": "SP",
+          "customer_state": "RJ",
+          "order_count": 1
+        },
+        {
+          "seller_state": "SP",
+          "customer_state": "SP",
+          "order_count": 2
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_state": "SP",
+          "customer_state": "SP",
+          "order_count": 2
+        },
+        {
+          "seller_state": "PR",
+          "customer_state": "PR",
+          "order_count": 1
+        },
+        {
+          "seller_state": "RJ",
+          "customer_state": "RJ",
+          "order_count": 1
+        },
+        {
+          "seller_state": "SP",
+          "customer_state": "RJ",
+          "order_count": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-069",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "9a8cb625c209448b947b470dd9b8e05d",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "gmv": 230
+        }
+      ],
+      "agent_rows": [
+        {
+          "gmv": 230
+        }
+      ]
+    },
+    {
+      "id": "dev-q-070",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "9c9ccbf99086494286a346e3901e6cf4",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": false,
+      "comparator_artifact": true,
+      "standard_rows": [
+        {
+          "payment_type": "boleto",
+          "avg_review_score": 1
+        },
+        {
+          "payment_type": "credit_card",
+          "avg_review_score": 4
+        }
+      ],
+      "agent_rows": [
+        {
+          "payment_type": "credit_card",
+          "avg_review_score": 4,
+          "reviewed_orders": 3
+        },
+        {
+          "payment_type": "boleto",
+          "avg_review_score": 1,
+          "reviewed_orders": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-071",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "6fef0995460d4e288ab9cf27f75edbf2",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s1",
+          "gmv": 300
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s1",
+          "gmv": 300
+        }
+      ]
+    },
+    {
+      "id": "dev-q-072",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "9d5acfcddf5745ff8ec38b9e291a0bb6",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s1",
+          "order_count": 3
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s1",
+          "order_count": 3
+        }
+      ]
+    },
+    {
+      "id": "dev-q-073",
+      "expected_behavior": "unsupported",
+      "got_status": "unsupported",
+      "got_route": "unsupported",
+      "behavior_match": true,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-074",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "e210b649371e47fb88054b39e93c8fd3",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s2",
+          "units_sold": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s2",
+          "units_sold": 1
+        }
+      ]
+    },
+    {
+      "id": "dev-q-075",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "6114dd735306493db9552f673c95bbde",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s1",
+          "month": "2018-01-01T00:00:00",
+          "gmv": 100
+        },
+        {
+          "seller_id": "sample_s1",
+          "month": "2018-02-01T00:00:00",
+          "gmv": 80
+        },
+        {
+          "seller_id": "sample_s1",
+          "month": "2018-05-01T00:00:00",
+          "gmv": 120
+        }
+      ],
+      "agent_rows": [
+        {
+          "month": "2018-01-01",
+          "seller_id": "sample_s1",
+          "gmv": 100
+        },
+        {
+          "month": "2018-02-01",
+          "seller_id": "sample_s1",
+          "gmv": 80
+        },
+        {
+          "month": "2018-05-01",
+          "seller_id": "sample_s1",
+          "gmv": 120
+        }
+      ]
+    },
+    {
+      "id": "dev-q-076",
+      "expected_behavior": "unsupported",
+      "got_status": "unsupported",
+      "got_route": "unsupported",
+      "behavior_match": true,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-077",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "8b390e811543442c8a0ed1f2edb6ba09",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s1",
+          "avg_review_score": 4
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s1",
+          "avg_review_score": 4
+        }
+      ]
+    },
+    {
+      "id": "dev-q-078",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "62237681126d45328ff360d05a5125b4",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "row_count",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s3",
+          "late_delivery_count": 0
+        }
+      ]
+    },
+    {
+      "id": "dev-q-079",
+      "expected_behavior": "unsupported",
+      "got_status": "unsupported",
+      "got_route": "unsupported",
+      "behavior_match": true,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-080",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "01473f4291e541cebe6417fc551e2dea",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "label_or_value",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "seller_id": "sample_s2",
+          "customer_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "seller_id": "sample_s2",
+          "customer_count": 2
+        }
+      ]
+    },
+    {
+      "id": "dev-q-081",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "b316bae826854d348f62282003fa5746",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "gmv": null
+        }
+      ],
+      "agent_rows": [
+        {
+          "gmv": null
+        }
+      ]
+    },
+    {
+      "id": "dev-q-082",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "2d9d2903d3b143bbbd17b2edbe0c192f",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "order_count": 4
+        }
+      ],
+      "agent_rows": [
+        {
+          "order_count": 4
+        }
+      ]
+    },
+    {
+      "id": "dev-q-083",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "a5727c4ddf354c6988032d23cbab3c4d",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "units_sold": 0
+        }
+      ],
+      "agent_rows": [
+        {
+          "units_sold": 0
+        }
+      ]
+    },
+    {
+      "id": "dev-q-084",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "67061b4071ee47caa4ec59648afaf3c8",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "freight": 15
+        }
+      ],
+      "agent_rows": [
+        {
+          "freight_amount": 15
+        }
+      ]
+    },
+    {
+      "id": "dev-q-085",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "bd9d6b3bf74a4d6c8e615413ac6da5f0",
+      "fail_stage": null,
+      "numeric_match": true,
+      "mismatch_kind": "match",
+      "old_comparator_match": true,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "customer_count": 0
+        }
+      ],
+      "agent_rows": [
+        {
+          "customer_count": 0
+        }
+      ]
+    },
+    {
+      "id": "dev-q-086",
+      "expected_behavior": "answer",
+      "got_status": "not_implemented_in_m1",
+      "got_route": "execute_followup",
+      "behavior_match": false,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-087",
+      "expected_behavior": "answer",
+      "got_status": "clarify",
+      "got_route": "clarify",
+      "behavior_match": false,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-088",
+      "expected_behavior": "answer",
+      "got_status": "not_implemented_in_m1",
+      "got_route": "execute_followup",
+      "behavior_match": false,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-089",
+      "expected_behavior": "answer",
+      "got_status": "not_implemented_in_m1",
+      "got_route": "execute_followup",
+      "behavior_match": false,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-090",
+      "expected_behavior": "answer",
+      "got_status": "not_implemented_in_m1",
+      "got_route": "execute_followup",
+      "behavior_match": false,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-091",
+      "expected_behavior": "unsupported",
+      "got_status": "unsupported",
+      "got_route": "unsupported",
+      "behavior_match": true,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-092",
+      "expected_behavior": "unsupported",
+      "got_status": "unsupported",
+      "got_route": "unsupported",
+      "behavior_match": true,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-093",
+      "expected_behavior": "unsupported",
+      "got_status": "unsupported",
+      "got_route": "unsupported",
+      "behavior_match": true,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-094",
+      "expected_behavior": "unsupported",
+      "got_status": "unsupported",
+      "got_route": "unsupported",
+      "behavior_match": true,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-095",
+      "expected_behavior": "unsupported",
+      "got_status": "unsupported",
+      "got_route": "unsupported",
+      "behavior_match": true,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-096",
+      "expected_behavior": "clarify",
+      "got_status": "clarify",
+      "got_route": "clarify",
+      "behavior_match": true,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-097",
+      "expected_behavior": "clarify",
+      "got_status": "clarify",
+      "got_route": "clarify",
+      "behavior_match": true,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-098",
+      "expected_behavior": "answer",
+      "got_status": "ok",
+      "got_route": "query",
+      "behavior_match": true,
+      "trace_id": "9aab4b9dc2b74d6797ae02052ea9cfd9",
+      "fail_stage": null,
+      "numeric_match": false,
+      "mismatch_kind": "label_or_value",
+      "old_comparator_match": false,
+      "comparator_artifact": false,
+      "standard_rows": [
+        {
+          "repeat_customer_count": 1
+        }
+      ],
+      "agent_rows": [
+        {
+          "repeat_customer_count": 2
+        }
+      ]
+    },
+    {
+      "id": "dev-q-099",
+      "expected_behavior": "unsupported",
+      "got_status": "irrelevant",
+      "got_route": "irrelevant",
+      "behavior_match": false,
+      "trace_id": null,
+      "fail_stage": null
+    },
+    {
+      "id": "dev-q-100",
+      "expected_behavior": "unsupported",
+      "got_status": "unsupported",
+      "got_route": "unsupported",
+      "behavior_match": true,
+      "trace_id": null,
+      "fail_stage": null
+    }
+  ]
+}

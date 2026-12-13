@@ -1,0 +1,7 @@
+customer_id,customer_unique_id,customer_zip_code_prefix,customer_city,customer_state
+sample_c1,sample_u1,01000,sao paulo,SP
+sample_c2,sample_u2,20000,rio de janeiro,RJ
+sample_c3,sample_u1,01000,sao paulo,SP
+sample_c4,sample_u4,30000,belo horizonte,MG
+sample_c5,sample_u5,80000,curitiba,PR
+sample_c6,sample_u6,90000,porto alegre,RS

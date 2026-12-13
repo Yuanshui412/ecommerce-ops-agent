@@ -1,0 +1,407 @@
+version: "0.1.0"
+default_time_field: order_purchase_timestamp
+currency: BRL
+as_of_date_default: "2018-08-31"
+complete_month_range:
+  start: "2017-01"
+  end: "2018-08"
+notes:
+  - 销售额默认不含运费；含运费须用户明确要求或使用含运费成交额指标。
+  - 卖家侧销售额以 order_items.price 归属，不得用 payment_value 拆分多卖家订单。
+  - 客户数使用 customer_unique_id，不得用订单级 customer_id 计数。
+  - 无退款金额原始字段；若用取消订单近似必须标明近似并经用户确认。
+
+metrics:
+  - id: gmv
+    name: 商品销售额
+    synonyms: [销售额, GMV, 成交额, 销售金额]
+    definition: 商品明细价合计，不含运费，排除 canceled 与 unavailable。
+    formula: SUM(price)
+    grain: order_item
+    default_filters:
+      - "order_status NOT IN ('canceled', 'unavailable')"
+      - "is_canceled_or_unavailable = FALSE"
+    time_field: order_purchase_timestamp
+    unit: BRL
+    caveats:
+      - 默认不含运费
+      - 排除 canceled / unavailable
+    derived: false
+    views: [v_order_items]
+
+  - id: gmv_with_freight
+    name: 含运费成交额
+    synonyms: [含运费销售额, 含运费GMV, 成交额含运费]
+    definition: 商品价加运费合计，排除 canceled 与 unavailable。
+    formula: SUM(price + freight_value)
+    grain: order_item
+    default_filters:
+      - "is_canceled_or_unavailable = FALSE"
+    time_field: order_purchase_timestamp
+    unit: BRL
+    caveats:
+      - 含运费
+      - 排除 canceled / unavailable
+    derived: true
+    views: [v_order_items]
+
+  - id: freight
+    name: 运费金额
+    synonyms: [运费, freight]
+    definition: 明细运费合计。
+    formula: SUM(freight_value)
+    grain: order_item
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: BRL
+    caveats: []
+    derived: false
+    views: [v_order_items]
+
+  - id: units_sold
+    name: 销量
+    synonyms: [件数, 销售件数, 销量件数]
+    definition: order_items 行数（一件商品一行）。
+    formula: COUNT(*)
+    grain: order_item
+    default_filters:
+      - "is_canceled_or_unavailable = FALSE"
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats:
+      - 默认排除 canceled / unavailable
+    derived: true
+    views: [v_order_items]
+
+  - id: order_count
+    name: 订单数
+    synonyms: [订单量, 下单数]
+    definition: 去重 order_id；卖家侧只计含该卖家商品的订单。
+    formula: COUNT(DISTINCT order_id)
+    grain: order
+    default_filters:
+      - "is_canceled_or_unavailable = FALSE"
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats:
+      - 一单多卖家时卖家侧按明细归属计含该卖家的订单
+    derived: true
+    views: [v_order_items, v_orders]
+
+  - id: aov
+    name: 客单价
+    synonyms: [平均客单, 客单]
+    definition: 默认等于含运费成交额 / 订单数；回答中必须说明该默认口径。
+    formula: gmv_with_freight / order_count
+    grain: derived
+    default_filters:
+      - "is_canceled_or_unavailable = FALSE"
+    time_field: order_purchase_timestamp
+    unit: BRL
+    caveats:
+      - 默认口径为含运费成交额 / 订单数，须在回答中说明
+      - 含运费成交额为 SUM(price + freight_value)，沿用商品销售额的状态过滤
+    derived: true
+    views: [v_order_items]
+
+  - id: unit_price
+    name: 件单价
+    synonyms: [件均价, 平均件价]
+    definition: 商品销售额 / 销量。
+    formula: gmv / units_sold
+    grain: derived
+    default_filters:
+      - "is_canceled_or_unavailable = FALSE"
+    time_field: order_purchase_timestamp
+    unit: BRL
+    caveats:
+      - 商品销售额不含运费
+    derived: true
+    views: [v_order_items]
+
+  - id: canceled_orders
+    name: 取消订单数
+    synonyms: [取消单数]
+    definition: order_status = canceled 的去重订单数。
+    formula: "COUNT(DISTINCT order_id) FILTER (WHERE order_status = 'canceled')"
+    grain: order
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats: []
+    derived: true
+    views: [v_orders]
+
+  - id: cancel_rate
+    name: 取消率
+    synonyms: [订单取消率]
+    definition: 取消订单数 / 订单数（分母是否含取消须在回答中声明；默认分母为同期全部订单）。
+    formula: canceled_orders / COUNT(DISTINCT order_id)
+    grain: derived
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: ratio
+    caveats:
+      - 无退款字段；不得把取消静默当作退款
+    derived: true
+    views: [v_orders]
+
+  - id: unavailable_orders
+    name: 无法履约订单数
+    synonyms: [unavailable订单数]
+    definition: order_status = unavailable 的去重订单数。
+    formula: "COUNT(DISTINCT order_id) FILTER (WHERE order_status = 'unavailable')"
+    grain: order
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats: []
+    derived: true
+    views: [v_orders]
+
+  - id: avg_review_score
+    name: 平均评分
+    synonyms: [评分, 平均分]
+    definition: 去重后评价的平均 review_score；卖家侧通过含该卖家商品的订单关联。
+    formula: AVG(review_score)
+    grain: order_review
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: score
+    caveats:
+      - 评价默认不过滤订单状态；同订单多评已在视图按最新回答时间去重
+    derived: false
+    views: [v_order_reviews]
+
+  - id: review_count
+    name: 评价数
+    synonyms: [评论数]
+    definition: 去重后评价条数（每订单一条）。
+    formula: COUNT(*)
+    grain: order_review
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats: []
+    derived: true
+    views: [v_order_reviews]
+
+  - id: bad_review_count
+    name: 差评数
+    synonyms: [差评]
+    definition: review_score <= 2 的评价数。
+    formula: "COUNT(*) FILTER (WHERE review_score <= 2)"
+    grain: order_review
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats: []
+    derived: true
+    views: [v_order_reviews]
+
+  - id: bad_review_rate
+    name: 差评率
+    synonyms: [差评比例]
+    definition: 差评数 / 评价数。
+    formula: bad_review_count / review_count
+    grain: derived
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: ratio
+    caveats: []
+    derived: true
+    views: [v_order_reviews]
+
+  - id: good_review_rate
+    name: 好评率
+    synonyms: [好评比例]
+    definition: review_score >= 4 的评价数 / 评价数。
+    formula: "COUNT(*) FILTER (WHERE review_score >= 4) / COUNT(*)"
+    grain: derived
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: ratio
+    caveats: []
+    derived: true
+    views: [v_order_reviews]
+
+  - id: delivered_orders
+    name: 已送达订单数
+    synonyms: [送达订单数]
+    definition: order_status = delivered 的去重订单数（卖家侧按 v_orders）。
+    formula: "COUNT(DISTINCT order_id) FILTER (WHERE order_status = 'delivered')"
+    grain: order
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats: []
+    derived: true
+    views: [v_orders]
+
+  - id: late_delivery_count
+    name: 延迟送达订单数
+    synonyms: [延迟订单数, 晚到订单]
+    definition: 已有送达时间且送达晚于预计送达的订单数；缺失送达时间的订单排除。
+    formula: "COUNT(DISTINCT order_id) FILTER (WHERE is_late = TRUE)"
+    grain: order
+    default_filters:
+      - "order_delivered_customer_date IS NOT NULL"
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats:
+      - 缺失送达时间的订单不计入延迟统计
+    derived: true
+    views: [v_orders]
+
+  - id: late_delivery_rate
+    name: 延迟送达率
+    synonyms: [延迟率]
+    definition: 延迟送达订单数 / 有送达时间的已送达订单数。
+    formula: late_delivery_count / COUNT(DISTINCT order_id) where delivered_customer_date not null
+    grain: derived
+    default_filters:
+      - "order_delivered_customer_date IS NOT NULL"
+    time_field: order_purchase_timestamp
+    unit: ratio
+    caveats:
+      - 分母仅含有送达时间的订单
+    derived: true
+    views: [v_orders]
+
+  - id: avg_delivery_days
+    name: 平均送达天数
+    synonyms: [配送天数, 平均物流天数]
+    definition: 有送达时间订单的平均 delivery_days；按 order_id 去重后再平均。
+    formula: "AVG(delivery_days) after DISTINCT ON (order_id)"
+    grain: order
+    default_filters:
+      - "delivery_days IS NOT NULL"
+    time_field: order_purchase_timestamp
+    unit: days
+    caveats:
+      - 缺失送达时间排除
+      - grain 是订单：须先按 order_id 去重再平均；不要在 v_order_items 行级或未去重的 v_orders（订单×卖家）上直接 AVG
+    derived: true
+    views: [v_orders]
+
+  - id: customer_count
+    name: 客户数
+    synonyms: [用户数, 顾客数]
+    definition: 按 customer_unique_id 去重统计，不得用 customer_id。
+    formula: COUNT(DISTINCT customer_unique_id)
+    grain: customer
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats:
+      - 必须使用 customer_unique_id
+    derived: true
+    views: [v_order_items, v_orders]
+
+  - id: repeat_customer_count
+    name: 复购客户数
+    synonyms: [复购用户数]
+    definition: 在统计期内订单数 >= 2 的 customer_unique_id 数量。
+    formula: "COUNT(*) FILTER (WHERE order_cnt >= 2) over unique customers"
+    grain: customer
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats:
+      - 使用 customer_unique_id
+    derived: true
+    views: [v_orders]
+
+  - id: payment_type_orders
+    name: 支付方式订单数
+    synonyms: [支付类型订单数]
+    definition: 按 payment_type 统计去重订单数（仅运营全平台视角；不按卖家拆分支付）。
+    formula: COUNT(DISTINCT order_id)
+    grain: payment
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats:
+      - 支付为订单级；卖家侧不拆 payment_value
+      - 主要供平台运营使用
+    derived: true
+    views: [v_payments]
+
+  - id: payment_type_value
+    name: 支付方式金额
+    synonyms: [支付金额]
+    definition: SUM(payment_value) 按 payment_type（仅运营）。
+    formula: SUM(payment_value)
+    grain: payment
+    default_filters: []
+    time_field: order_purchase_timestamp
+    unit: BRL
+    caveats:
+      - 仅运营；不得用于卖家销售额拆分
+    derived: false
+    views: [v_payments]
+
+  - id: avg_credit_installments
+    name: 信用卡平均分期数
+    synonyms: [平均分期]
+    definition: payment_type = credit_card 时 AVG(payment_installments)。
+    formula: "AVG(payment_installments) FILTER (WHERE payment_type = 'credit_card')"
+    grain: payment
+    default_filters:
+      - "payment_type = 'credit_card'"
+    time_field: order_purchase_timestamp
+    unit: count
+    caveats:
+      - 仅运营视角
+    derived: true
+    views: [v_payments]
+
+dimensions:
+  - id: day
+    name: 日
+    field: order_purchase_timestamp
+  - id: week
+    name: 周
+    field: order_purchase_timestamp
+  - id: month
+    name: 月
+    field: order_purchase_timestamp
+  - id: quarter
+    name: 季
+    field: order_purchase_timestamp
+  - id: product_id
+    name: 商品
+    field: product_id
+  - id: category
+    name: 类目
+    field: category
+  - id: seller_id
+    name: 卖家
+    field: seller_id
+  - id: customer_state
+    name: 客户州
+    field: customer_state
+  - id: seller_state
+    name: 卖家州
+    field: seller_state
+  - id: order_status
+    name: 订单状态
+    field: order_status
+  - id: payment_type
+    name: 支付方式
+    field: payment_type
+
+unsupported_topics:
+  - id: refund_amount
+    name: 退款金额
+    note: 数据无退款记录；可选取消订单近似且须用户确认，不得静默当作退款。
+  - id: traffic
+    name: 流量/访客
+  - id: conversion
+    name: 转化率
+  - id: inventory
+    name: 库存
+  - id: profit
+    name: 利润/毛利
+  - id: product_name_search
+    name: 按商品名搜索

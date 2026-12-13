@@ -1,0 +1,4 @@
+product_id,product_category_name,product_name_lenght,product_description_lenght,product_photos_qty,product_weight_g,product_length_cm,product_height_cm,product_width_cm
+sample_p1,beleza_saude,40,200,2,300,16,10,12
+sample_p2,informatica_acessorios,35,180,1,500,20,8,15
+sample_p3,cama_mesa_banho,30,150,3,800,30,12,22

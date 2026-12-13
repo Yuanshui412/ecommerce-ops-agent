@@ -1,0 +1,10 @@
+version: "0.1.0"
+# Non-P0 named prompt versions for eval metadata (section 9.4).
+# Bump when corresponding system prompts change.
+prompts:
+  intent: "intent_v1"
+  sql_gen: "sql_v1"
+  synthesize: "synth_v1"
+  suggest: "suggest_v1"
+metric_catalog_path: "config/metrics.yaml"
+forbidden_terms_path: "config/forbidden_terms.yaml"

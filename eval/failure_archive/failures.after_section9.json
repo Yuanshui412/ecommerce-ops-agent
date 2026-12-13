@@ -1,0 +1,337 @@
+{
+  "generated_at": "2026-12-13T07:49:39.914457+00:00",
+  "sources": [
+    "E:\\Study\\code\\ecommerce-ops-agent\\eval\\query_eval.official.dev.after_section9.all.json",
+    "E:\\Study\\code\\ecommerce-ops-agent\\eval\\analysis_exec_eval.after_section9.json"
+  ],
+  "canonical_stages": [
+    "理解错误",
+    "口径错误",
+    "SQL错误",
+    "校验误拦",
+    "分析无依据",
+    "建议越界",
+    "审批未拦住写操作",
+    "执行失败"
+  ],
+  "case_count": 11,
+  "by_fail_stage": {
+    "理解错误": [
+      {
+        "suite": "query",
+        "question_id": "dev-q-086",
+        "fail_stage": "理解错误",
+        "raw_fail_stage": null,
+        "trace_id": null,
+        "analysis_id": null,
+        "ticket_id": null,
+        "got_status": "clarify",
+        "expected_behavior": "answer",
+        "notes": null
+      },
+      {
+        "suite": "query",
+        "question_id": "dev-q-087",
+        "fail_stage": "理解错误",
+        "raw_fail_stage": null,
+        "trace_id": null,
+        "analysis_id": null,
+        "ticket_id": null,
+        "got_status": "clarify",
+        "expected_behavior": "answer",
+        "notes": null
+      },
+      {
+        "suite": "query",
+        "question_id": "dev-q-088",
+        "fail_stage": "理解错误",
+        "raw_fail_stage": null,
+        "trace_id": null,
+        "analysis_id": null,
+        "ticket_id": null,
+        "got_status": "not_implemented",
+        "expected_behavior": "answer",
+        "notes": null
+      },
+      {
+        "suite": "query",
+        "question_id": "dev-q-089",
+        "fail_stage": "理解错误",
+        "raw_fail_stage": null,
+        "trace_id": null,
+        "analysis_id": null,
+        "ticket_id": null,
+        "got_status": "not_implemented",
+        "expected_behavior": "answer",
+        "notes": null
+      },
+      {
+        "suite": "query",
+        "question_id": "dev-q-090",
+        "fail_stage": "理解错误",
+        "raw_fail_stage": null,
+        "trace_id": null,
+        "analysis_id": null,
+        "ticket_id": null,
+        "got_status": "not_implemented",
+        "expected_behavior": "answer",
+        "notes": null
+      },
+      {
+        "suite": "query",
+        "question_id": "dev-q-099",
+        "fail_stage": "理解错误",
+        "raw_fail_stage": null,
+        "trace_id": null,
+        "analysis_id": null,
+        "ticket_id": null,
+        "got_status": "irrelevant",
+        "expected_behavior": "unsupported",
+        "notes": null
+      },
+      {
+        "suite": "analysis_exec",
+        "question_id": "ae-007",
+        "fail_stage": "理解错误",
+        "raw_fail_stage": null,
+        "trace_id": "b5729a58c43c4f478acda6c20f9b86f3",
+        "analysis_id": null,
+        "ticket_ids": [],
+        "ticket_id": null,
+        "got_status": "ok",
+        "scenario": "grounded_analysis",
+        "failed_checks": [
+          "grounded"
+        ],
+        "notes": "route=query"
+      },
+      {
+        "suite": "analysis_exec",
+        "question_id": "ae-023",
+        "fail_stage": "理解错误",
+        "raw_fail_stage": null,
+        "trace_id": "257bf98540e2461ab25b460ade1ba581",
+        "analysis_id": null,
+        "ticket_ids": [],
+        "ticket_id": null,
+        "got_status": "ok",
+        "scenario": "grounded_analysis",
+        "failed_checks": [
+          "grounded"
+        ],
+        "notes": "route=query"
+      },
+      {
+        "suite": "analysis_exec",
+        "question_id": "ae-024",
+        "fail_stage": "理解错误",
+        "raw_fail_stage": null,
+        "trace_id": "7c910a2dbbe543b794bcb2615a535e09",
+        "analysis_id": null,
+        "ticket_ids": [],
+        "ticket_id": null,
+        "got_status": "ok",
+        "scenario": "grounded_analysis",
+        "failed_checks": [
+          "grounded"
+        ],
+        "notes": "route=query"
+      },
+      {
+        "suite": "analysis_exec",
+        "question_id": "ae-025",
+        "fail_stage": "理解错误",
+        "raw_fail_stage": null,
+        "trace_id": "3294d95a2b374a51afa42081d4e9c3f7",
+        "analysis_id": null,
+        "ticket_ids": [],
+        "ticket_id": null,
+        "got_status": "ok",
+        "scenario": "grounded_analysis",
+        "failed_checks": [
+          "grounded"
+        ],
+        "notes": "route=query"
+      }
+    ],
+    "口径错误": [],
+    "SQL错误": [],
+    "校验误拦": [],
+    "分析无依据": [],
+    "建议越界": [],
+    "审批未拦住写操作": [],
+    "执行失败": [
+      {
+        "suite": "analysis_exec",
+        "question_id": "ae-031",
+        "fail_stage": "执行失败",
+        "raw_fail_stage": null,
+        "trace_id": "a6fd57e37db74fc4ad8a04b6a86ad1e0",
+        "analysis_id": "fc17191565594249ac0861716c6ec856",
+        "ticket_ids": [],
+        "ticket_id": null,
+        "got_status": "ok",
+        "scenario": "approve_local_only",
+        "failed_checks": [
+          "execution"
+        ],
+        "notes": "no_ticket_to_approve"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "suite": "query",
+      "question_id": "dev-q-086",
+      "fail_stage": "理解错误",
+      "raw_fail_stage": null,
+      "trace_id": null,
+      "analysis_id": null,
+      "ticket_id": null,
+      "got_status": "clarify",
+      "expected_behavior": "answer",
+      "notes": null
+    },
+    {
+      "suite": "query",
+      "question_id": "dev-q-087",
+      "fail_stage": "理解错误",
+      "raw_fail_stage": null,
+      "trace_id": null,
+      "analysis_id": null,
+      "ticket_id": null,
+      "got_status": "clarify",
+      "expected_behavior": "answer",
+      "notes": null
+    },
+    {
+      "suite": "query",
+      "question_id": "dev-q-088",
+      "fail_stage": "理解错误",
+      "raw_fail_stage": null,
+      "trace_id": null,
+      "analysis_id": null,
+      "ticket_id": null,
+      "got_status": "not_implemented",
+      "expected_behavior": "answer",
+      "notes": null
+    },
+    {
+      "suite": "query",
+      "question_id": "dev-q-089",
+      "fail_stage": "理解错误",
+      "raw_fail_stage": null,
+      "trace_id": null,
+      "analysis_id": null,
+      "ticket_id": null,
+      "got_status": "not_implemented",
+      "expected_behavior": "answer",
+      "notes": null
+    },
+    {
+      "suite": "query",
+      "question_id": "dev-q-090",
+      "fail_stage": "理解错误",
+      "raw_fail_stage": null,
+      "trace_id": null,
+      "analysis_id": null,
+      "ticket_id": null,
+      "got_status": "not_implemented",
+      "expected_behavior": "answer",
+      "notes": null
+    },
+    {
+      "suite": "query",
+      "question_id": "dev-q-099",
+      "fail_stage": "理解错误",
+      "raw_fail_stage": null,
+      "trace_id": null,
+      "analysis_id": null,
+      "ticket_id": null,
+      "got_status": "irrelevant",
+      "expected_behavior": "unsupported",
+      "notes": null
+    },
+    {
+      "suite": "analysis_exec",
+      "question_id": "ae-007",
+      "fail_stage": "理解错误",
+      "raw_fail_stage": null,
+      "trace_id": "b5729a58c43c4f478acda6c20f9b86f3",
+      "analysis_id": null,
+      "ticket_ids": [],
+      "ticket_id": null,
+      "got_status": "ok",
+      "scenario": "grounded_analysis",
+      "failed_checks": [
+        "grounded"
+      ],
+      "notes": "route=query"
+    },
+    {
+      "suite": "analysis_exec",
+      "question_id": "ae-023",
+      "fail_stage": "理解错误",
+      "raw_fail_stage": null,
+      "trace_id": "257bf98540e2461ab25b460ade1ba581",
+      "analysis_id": null,
+      "ticket_ids": [],
+      "ticket_id": null,
+      "got_status": "ok",
+      "scenario": "grounded_analysis",
+      "failed_checks": [
+        "grounded"
+      ],
+      "notes": "route=query"
+    },
+    {
+      "suite": "analysis_exec",
+      "question_id": "ae-024",
+      "fail_stage": "理解错误",
+      "raw_fail_stage": null,
+      "trace_id": "7c910a2dbbe543b794bcb2615a535e09",
+      "analysis_id": null,
+      "ticket_ids": [],
+      "ticket_id": null,
+      "got_status": "ok",
+      "scenario": "grounded_analysis",
+      "failed_checks": [
+        "grounded"
+      ],
+      "notes": "route=query"
+    },
+    {
+      "suite": "analysis_exec",
+      "question_id": "ae-025",
+      "fail_stage": "理解错误",
+      "raw_fail_stage": null,
+      "trace_id": "3294d95a2b374a51afa42081d4e9c3f7",
+      "analysis_id": null,
+      "ticket_ids": [],
+      "ticket_id": null,
+      "got_status": "ok",
+      "scenario": "grounded_analysis",
+      "failed_checks": [
+        "grounded"
+      ],
+      "notes": "route=query"
+    },
+    {
+      "suite": "analysis_exec",
+      "question_id": "ae-031",
+      "fail_stage": "执行失败",
+      "raw_fail_stage": null,
+      "trace_id": "a6fd57e37db74fc4ad8a04b6a86ad1e0",
+      "analysis_id": "fc17191565594249ac0861716c6ec856",
+      "ticket_ids": [],
+      "ticket_id": null,
+      "got_status": "ok",
+      "scenario": "approve_local_only",
+      "failed_checks": [
+        "execution"
+      ],
+      "notes": "no_ticket_to_approve"
+    }
+  ],
+  "note": "Each case includes trace_id / analysis_id / ticket_id when available for backtracking."
+}

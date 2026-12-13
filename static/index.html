@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>电商经营问数与分析（开发样例）</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #1a1a1a; }
+    body { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 1.35rem; }
+    h2 { font-size: 1.1rem; margin-top: 0; }
+    h3 { font-size: 0.95rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; align-items: end; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+    input, select, textarea, button { font: inherit; padding: 8px 10px; }
+    textarea { width: 100%; min-height: 72px; }
+    button { cursor: pointer; background: #2563eb; color: #fff; border: 0; border-radius: 6px; }
+    button.secondary { background: #475569; }
+    button.approve { background: #15803d; }
+    button.reject { background: #b91c1c; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-top: 12px; background: #f8fafc; }
+    pre { white-space: pre-wrap; word-break: break-word; background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 6px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+    .muted { color: #64748b; font-size: 0.85rem; }
+    .err { color: #b91c1c; }
+    .ok { color: #15803d; }
+    .ticket { border-left: 4px solid #f59e0b; padding-left: 10px; margin: 8px 0; background: #fffbeb; border-radius: 4px; padding: 8px 10px; }
+    .ticket.done { border-left-color: #64748b; background: #f1f5f9; }
+    .finding { border-left: 4px solid #2563eb; padding-left: 10px; margin: 8px 0; }
+    .receipt { margin-top: 8px; padding: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; }
+    .receipt.rejected { background: #fef2f2; border-color: #fecaca; }
+  </style>
+</head>
+<body>
+  <h1>电商经营问数 / 分析 Agent（本地开发界面）</h1>
+  <p class="muted">数据为 Olist 公开数据集或本地手写样例；不是淘宝/天猫真实店铺。可执行建议须人工批准后才写入本地商家库；拒绝不写库；写入不会同步任何电商平台。</p>
+
+  <div class="row">
+    <label>角色
+      <select id="role">
+        <option value="ops">运营 ops</option>
+        <option value="merchant">商家 merchant</option>
+      </select>
+    </label>
+    <label>卖家 ID（商家必填）
+      <input id="seller_id" placeholder="例如 sample_s1" />
+    </label>
+    <label>基准日（可选）
+      <input id="as_of_date" placeholder="2018-08-31" />
+    </label>
+  </div>
+
+  <label>问题
+    <textarea id="question" placeholder="例如：为什么最近一个月商品销售额下降了？"></textarea>
+  </label>
+  <div class="row">
+    <button id="askBtn" type="button">提问</button>
+    <button id="traceBtn" class="secondary" type="button">查看问数追踪</button>
+    <button id="analysisBtn" class="secondary" type="button">查看分析追踪</button>
+  </div>
+
+  <div id="status" class="muted"></div>
+  <div class="card" id="answerCard" hidden>
+    <h2>回答</h2>
+    <div id="answer"></div>
+    <h3>口径 / 假设</h3>
+    <ul id="assumptions"></ul>
+    <div id="findingsWrap" hidden>
+      <h3>分析结论 findings</h3>
+      <div id="findings"></div>
+    </div>
+    <div id="suggestionsWrap" hidden>
+      <h3>建议 suggestions</h3>
+      <div id="suggestions"></div>
+    </div>
+    <div id="ticketsWrap" hidden>
+      <h3>审批卡片（动作 / 载荷 / 依据；批准后写本地商家库）</h3>
+      <div id="tickets"></div>
+    </div>
+    <h3>SQL</h3>
+    <pre id="sql"></pre>
+    <h3>结果表</h3>
+    <div id="tableWrap"></div>
+    <p class="muted">trace_id: <code id="traceId"></code> · analysis_id: <code id="analysisId"></code></p>
+  </div>
+
+  <div class="card" id="traceCard" hidden>
+    <h2>追踪摘要</h2>
+    <pre id="traceSummary"></pre>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let lastTraceId = null;
+    let lastAnalysisId = null;
+    let ticketState = {};
+
+    function renderTable(columns, rows) {
+      if (!columns || !columns.length) {
+        $("tableWrap").innerHTML = "<p class='muted'>无表格</p>";
+        return;
+      }
+      let html = "<table><thead><tr>" + columns.map(c => "<th>" + c + "</th>").join("") + "</tr></thead><tbody>";
+      for (const row of (rows || [])) {
+        html += "<tr>" + columns.map(c => "<td>" + (row[c] ?? "") + "</td>").join("") + "</tr>";
+      }
+      html += "</tbody></table>";
+      $("tableWrap").innerHTML = html;
+    }
+
+    function renderFindings(findings) {
+      if (!findings || !findings.length) {
+        $("findingsWrap").hidden = true;
+        return;
+      }
+      $("findingsWrap").hidden = false;
+      $("findings").innerHTML = findings.map(f => {
+        const tr = f.time_range || {};
+        return "<div class='finding'><div>" + (f.statement || "") + "</div>"
+          + "<div class='muted'>metric_id=" + (f.metric_id || "") + " value=" + (f.value ?? "")
+          + " 时间=" + (tr.start || "") + "~" + (tr.end || "")
+          + " evidence=" + JSON.stringify(f.evidence_ids || []) + "</div></div>";
+      }).join("");
+    }
+
+    function renderSuggestions(suggestions) {
+      if (!suggestions || !suggestions.length) {
+        $("suggestionsWrap").hidden = true;
+        return;
+      }
+      $("suggestionsWrap").hidden = false;
+      $("suggestions").innerHTML = "<ul>" + suggestions.map(s => {
+        const kind = s.kind || "";
+        const extra = kind === "executable"
+          ? " · ticket_id=" + (s.ticket_id ?? "(未持久化)") + " · status=" + (s.ticket_status || "pending_approval")
+          : "";
+        return "<li><strong>" + kind + "</strong> " + (s.text || "") + "<div class='muted'>依据 findings: "
+          + JSON.stringify(s.basis_finding_ids || []) + extra + "</div></li>";
+      }).join("") + "</ul>";
+    }
+
+    function ticketCardHtml(t) {
+      const id = t.id;
+      const st = ticketState[id] || {};
+      const status = st.status || t.status || "pending_approval";
+      const pending = status === "pending_approval";
+      const receipt = st.receipt;
+      let receiptHtml = "";
+      if (receipt) {
+        const cls = receipt.wrote ? "receipt" : "receipt rejected";
+        receiptHtml = "<div class='" + cls + "'><strong>回执</strong> "
+          + (receipt.message || "")
+          + "<pre style='margin:6px 0 0;background:#111827'>" + JSON.stringify(receipt, null, 2) + "</pre></div>";
+      }
+      const controls = pending
+        ? "<div class='row' style='margin-top:8px'>"
+          + "<button type='button' class='approve' data-decide='approve' data-id='" + id + "'>批准</button>"
+          + "<button type='button' class='reject' data-decide='reject' data-id='" + id + "'>拒绝</button>"
+          + "<input data-note-for='" + id + "' placeholder='可选备注' style='flex:1' />"
+          + "</div>"
+        : "<div class='muted'>状态已更新为 " + status + "；拒绝不写库，批准仅写本地商家库。</div>";
+      return "<div class='ticket" + (pending ? "" : " done") + "' data-ticket-id='" + id + "'>"
+        + "<div><strong>#" + (id ?? "?") + "</strong> 动作=" + (t.action_type || "")
+        + " · 状态=" + status + "</div>"
+        + "<div class='muted'>依据：" + (t.basis_summary || "") + "</div>"
+        + "<div class='muted'>载荷</div>"
+        + "<pre style='margin:6px 0 0;background:#111827'>" + JSON.stringify(t.payload || {}, null, 2) + "</pre>"
+        + controls
+        + receiptHtml
+        + "</div>";
+    }
+
+    function renderTickets(tickets) {
+      if (!tickets || !tickets.length) {
+        $("ticketsWrap").hidden = true;
+        return;
+      }
+      $("ticketsWrap").hidden = false;
+      for (const t of tickets) {
+        if (t.id != null && !ticketState[t.id]) {
+          ticketState[t.id] = { status: t.status || "pending_approval", ticket: t };
+        }
+      }
+      $("tickets").innerHTML = tickets.map(t => {
+        const st = ticketState[t.id];
+        const merged = Object.assign({}, t, st && st.ticket ? st.ticket : {}, { status: (st && st.status) || t.status });
+        return ticketCardHtml(merged);
+      }).join("");
+      $("tickets").querySelectorAll("button[data-decide]").forEach(btn => {
+        btn.onclick = () => decideTicket(Number(btn.getAttribute("data-id")), btn.getAttribute("data-decide"));
+      });
+    }
+
+    async function decideTicket(id, decision) {
+      const noteEl = document.querySelector("input[data-note-for='" + id + "']");
+      const note = noteEl ? noteEl.value.trim() : "";
+      $("status").textContent = "提交审批决定…";
+      $("status").className = "muted";
+      const body = {
+        decision: decision,
+        note: note || null,
+        role: $("role").value,
+        seller_id: $("seller_id").value.trim() || null,
+      };
+      try {
+        const res = await fetch("/tickets/" + encodeURIComponent(id) + "/decision", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || data));
+        }
+        ticketState[id] = {
+          status: (data.ticket && data.ticket.status) || (decision === "reject" ? "rejected" : "executed"),
+          ticket: data.ticket || ticketState[id].ticket,
+          receipt: data,
+        };
+        const list = Object.keys(ticketState).map(k => ticketState[k].ticket).filter(Boolean);
+        renderTickets(list);
+        $("status").textContent = data.message || ("decision=" + decision);
+        $("status").className = data.wrote ? "ok" : "muted";
+      } catch (err) {
+        $("status").textContent = String(err);
+        $("status").className = "err";
+      }
+    }
+
+    $("askBtn").onclick = async () => {
+      $("status").textContent = "请求中…";
+      $("status").className = "muted";
+      $("answerCard").hidden = true;
+      $("traceCard").hidden = true;
+      ticketState = {};
+      const body = {
+        question: $("question").value.trim(),
+        role: $("role").value,
+        seller_id: $("seller_id").value.trim() || null,
+        as_of_date: $("as_of_date").value.trim() || null,
+      };
+      try {
+        const res = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || res.statusText);
+        }
+        lastTraceId = data.trace_id || null;
+        lastAnalysisId = data.analysis_id || null;
+        $("answerCard").hidden = false;
+        $("answer").textContent = data.answer || "";
+        $("assumptions").innerHTML = (data.assumptions || []).map(a => "<li>" + a + "</li>").join("");
+        renderFindings(data.findings);
+        renderSuggestions(data.suggestions);
+        renderTickets(data.tickets);
+        $("sql").textContent = data.sql || "(分析路径可能有多条 SQL，见 query_trace_ids)";
+        renderTable(data.columns, data.rows);
+        $("traceId").textContent = lastTraceId || "(无)";
+        $("analysisId").textContent = lastAnalysisId || "(无)";
+        $("status").textContent = "status=" + (data.status || "") + " route=" + (data.route || "");
+      } catch (err) {
+        $("status").textContent = String(err);
+        $("status").className = "err";
+      }
+    };
+
+    $("traceBtn").onclick = async () => {
+      const id = lastTraceId || prompt("输入 trace_id");
+      if (!id) return;
+      $("status").textContent = "加载问数追踪…";
+      try {
+        const res = await fetch("/traces/" + encodeURIComponent(id));
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || res.statusText);
+        $("traceCard").hidden = false;
+        $("traceSummary").textContent = JSON.stringify(data, null, 2);
+        $("status").textContent = "已加载追踪 " + id;
+      } catch (err) {
+        $("status").textContent = String(err);
+        $("status").className = "err";
+      }
+    };
+
+    $("analysisBtn").onclick = async () => {
+      const id = lastAnalysisId || prompt("输入 analysis_id");
+      if (!id) return;
+      $("status").textContent = "加载分析追踪…";
+      try {
+        const res = await fetch("/analyses/" + encodeURIComponent(id));
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || res.statusText);
+        $("traceCard").hidden = false;
+        $("traceSummary").textContent = JSON.stringify(data, null, 2);
+        $("status").textContent = "已加载分析 " + id;
+      } catch (err) {
+        $("status").textContent = String(err);
+        $("status").className = "err";
+      }
+    };
+  </script>
+</body>
+</html>

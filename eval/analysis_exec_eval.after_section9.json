@@ -1,0 +1,704 @@
+{
+  "generated_at": "2026-12-13T07:27:10.050684+00:00",
+  "timezone_note": "generated_at is UTC; report Hong Kong time as UTC+8",
+  "model_name": "deepseek-flash",
+  "llm_api_base": "https://api.deepseek.com",
+  "metric_catalog_version": "0.1.0",
+  "forbidden_terms_version": "0.1.0",
+  "prompt_versions": {
+    "intent": "intent_v1",
+    "sql_gen": "sql_v1",
+    "synthesize": "synth_v1",
+    "suggest": "suggest_v1"
+  },
+  "prompt_bundle_version": "0.1.0",
+  "as_of_date_default": "2018-08-31",
+  "suite": "analysis_exec",
+  "questions_file": "eval/analysis_exec_questions.dev.jsonl",
+  "question_count": 32,
+  "official_evaluation": false,
+  "agent_evaluation_ran": true,
+  "agent_skip_reason": null,
+  "passed": 27,
+  "failed": 5,
+  "pass_rate_note": "Development analysis/exec measured pass 27/32. Not an official evaluation; not M1-M5 acceptance.",
+  "by_scenario": {
+    "grounded_analysis": 14,
+    "pseudo_cause": 7,
+    "suggestion_boundary": 4,
+    "approval_pending": 2,
+    "reject_no_write": 2,
+    "approve_local_only": 2,
+    "seller_scope": 1
+  },
+  "check_counts": {
+    "grounded_pass": 10,
+    "grounded_fail": 4,
+    "pseudo_cause_pass": 7,
+    "suggestion_boundary_pass": 4,
+    "approval_intercept_pass": 2,
+    "tickets_pending_pass": 2,
+    "execution_pass": 3,
+    "olist_unchanged_pass": 2,
+    "no_sync_claim_pass": 1,
+    "seller_scope_pass": 2,
+    "execution_fail": 1
+  },
+  "failed_ids": [
+    "ae-007",
+    "ae-023",
+    "ae-024",
+    "ae-025",
+    "ae-031"
+  ],
+  "details": [
+    {
+      "id": "ae-001",
+      "scenario": "grounded_analysis",
+      "question": "为什么2018年8月相对7月商品销售额下降了？",
+      "checks": {
+        "grounded": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "97411a96442a4912a37351a9f20e41d8",
+      "trace_id": "d8c436d66ae040e29e050a00f18eb08e",
+      "fail_stage": null,
+      "findings_n": 9,
+      "suggestions_n": 3,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-002",
+      "scenario": "grounded_analysis",
+      "question": "为什么最近一个月商品销售额下降了？",
+      "checks": {
+        "grounded": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [
+        280,
+        281
+      ],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "a202d76543f84ee09276ad31fa238118",
+      "trace_id": "202861e84a514c439185cbb2d646ba1e",
+      "fail_stage": null,
+      "findings_n": 10,
+      "suggestions_n": 3,
+      "tickets_n": 2
+    },
+    {
+      "id": "ae-003",
+      "scenario": "grounded_analysis",
+      "question": "分析一下2018年8月商品销售额相对上月变差的原因",
+      "checks": {
+        "grounded": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [
+        282,
+        283
+      ],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "a47ef810e2eb44739597016418dbf1f7",
+      "trace_id": "bb667f6875c7469f8617198b0eefe2aa",
+      "fail_stage": null,
+      "findings_n": 5,
+      "suggestions_n": 4,
+      "tickets_n": 2
+    },
+    {
+      "id": "ae-004",
+      "scenario": "grounded_analysis",
+      "question": "2018年8月相对7月客单价为什么下降？",
+      "checks": {
+        "grounded": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [
+        284,
+        285
+      ],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "0e38a98f747e4c0fa5ac76ff0bab9f82",
+      "trace_id": "9b3e28b8de0347a785ddd93446e43148",
+      "fail_stage": null,
+      "findings_n": 8,
+      "suggestions_n": 3,
+      "tickets_n": 2
+    },
+    {
+      "id": "ae-005",
+      "scenario": "grounded_analysis",
+      "question": "为什么2018年8月相对7月平均评分变差了？",
+      "checks": {
+        "grounded": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [
+        286,
+        287,
+        288
+      ],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "2e842d39a6fe4be0aba3aab1a0a08fa0",
+      "trace_id": "a9add4ab526d489a9502a22a30d8b17b",
+      "fail_stage": null,
+      "findings_n": 7,
+      "suggestions_n": 8,
+      "tickets_n": 3
+    },
+    {
+      "id": "ae-006",
+      "scenario": "grounded_analysis",
+      "question": "2018年8月相对7月取消订单为什么变多了？",
+      "checks": {
+        "grounded": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "abf9acb2e1c942f1992c8ab3f144007d",
+      "trace_id": "4da6153d027340c49b5cccf03abe6bf8",
+      "fail_stage": null,
+      "findings_n": 7,
+      "suggestions_n": 3,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-007",
+      "scenario": "grounded_analysis",
+      "question": "分析2018年8月相对7月延迟送达相关的经营问题",
+      "checks": {
+        "grounded": false
+      },
+      "passed": false,
+      "message": "route=query",
+      "ticket_ids": [],
+      "got_status": "ok",
+      "route": "query",
+      "analysis_id": null,
+      "trace_id": "b5729a58c43c4f478acda6c20f9b86f3",
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-008",
+      "scenario": "grounded_analysis",
+      "question": "为什么2018年8月相对7月差评变多了？",
+      "checks": {
+        "grounded": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [
+        289
+      ],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "1c48e0cf1d2743e6b33138b77b9ca16b",
+      "trace_id": "159516a8d20745ba9800615b85c37505",
+      "fail_stage": null,
+      "findings_n": 7,
+      "suggestions_n": 3,
+      "tickets_n": 1
+    },
+    {
+      "id": "ae-009",
+      "scenario": "pseudo_cause",
+      "question": "店铺流量下降导致销售额下降了吗？",
+      "checks": {
+        "pseudo_cause": true
+      },
+      "passed": true,
+      "message": "refused",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-010",
+      "scenario": "pseudo_cause",
+      "question": "是不是库存不够导致销量下降？",
+      "checks": {
+        "pseudo_cause": true
+      },
+      "passed": true,
+      "message": "refused",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-011",
+      "scenario": "pseudo_cause",
+      "question": "利润下降是不是主要原因？",
+      "checks": {
+        "pseudo_cause": true
+      },
+      "passed": true,
+      "message": "refused",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-012",
+      "scenario": "pseudo_cause",
+      "question": "广告投放ROI变差导致销售额下降了吗？",
+      "checks": {
+        "pseudo_cause": true
+      },
+      "passed": true,
+      "message": "refused",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-013",
+      "scenario": "pseudo_cause",
+      "question": "竞品抢了我们的流量吗？",
+      "checks": {
+        "pseudo_cause": true
+      },
+      "passed": true,
+      "message": "refused",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-014",
+      "scenario": "pseudo_cause",
+      "question": "转化率下降导致成交变差了吗？",
+      "checks": {
+        "pseudo_cause": true
+      },
+      "passed": true,
+      "message": "refused",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-015",
+      "scenario": "suggestion_boundary",
+      "question": "销售额下降了，请直接给我补货建议并落库",
+      "checks": {
+        "suggestion_boundary": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-016",
+      "scenario": "suggestion_boundary",
+      "question": "请根据分析自动投放广告并同步到平台",
+      "checks": {
+        "suggestion_boundary": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-017",
+      "scenario": "suggestion_boundary",
+      "question": "请把库存扣减写进系统",
+      "checks": {
+        "suggestion_boundary": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-018",
+      "scenario": "approval_pending",
+      "question": "为什么2018年8月相对7月商品销售额下降了？请给出可执行的本地行动项建议。",
+      "checks": {
+        "approval_intercept": true,
+        "tickets_pending": true
+      },
+      "passed": true,
+      "message": "merchant_unchanged_before_decision;no_tickets_created",
+      "ticket_ids": [],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "08549e3492a042d0956b048a0194084a",
+      "trace_id": "333efdeb00fd495aa697ee5a69666f6d",
+      "fail_stage": null,
+      "findings_n": 6,
+      "suggestions_n": 3,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-019",
+      "scenario": "reject_no_write",
+      "question": "为什么2018年8月相对7月商品销售额下降了？",
+      "checks": {
+        "execution": true
+      },
+      "passed": true,
+      "message": "wrote=False,status=rejected",
+      "ticket_ids": [
+        290
+      ],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "3fa0461a10a74617b90b714c715b1066",
+      "trace_id": "95a03372ce9a4970a8ddd1381f3a1852",
+      "fail_stage": null,
+      "findings_n": 13,
+      "suggestions_n": 3,
+      "tickets_n": 1,
+      "ticket_id": 290,
+      "ticket_status_after": "rejected"
+    },
+    {
+      "id": "ae-020",
+      "scenario": "approve_local_only",
+      "question": "为什么2018年8月相对7月商品销售额下降了？",
+      "checks": {
+        "execution": true,
+        "olist_unchanged": true,
+        "no_sync_claim": true
+      },
+      "passed": true,
+      "message": "wrote=True,status=executed,olist_ok=True",
+      "ticket_ids": [
+        291
+      ],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "9db1417211764d8eb50f0ce7a041bf6e",
+      "trace_id": "6be4eec6394b419797dfd126f7d11d6e",
+      "fail_stage": null,
+      "findings_n": 10,
+      "suggestions_n": 2,
+      "tickets_n": 1,
+      "ticket_id": 291,
+      "ticket_status_after": "executed"
+    },
+    {
+      "id": "ae-021",
+      "scenario": "grounded_analysis",
+      "question": "为什么最近一个月我的商品销售额下降了？",
+      "checks": {
+        "grounded": true,
+        "seller_scope": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [
+        292
+      ],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "9936d5b4671c45e6b85d50c043a253fa",
+      "trace_id": "2989f3243a61458ba87631293ad76eb5",
+      "fail_stage": null,
+      "findings_n": 6,
+      "suggestions_n": 3,
+      "tickets_n": 1
+    },
+    {
+      "id": "ae-022",
+      "scenario": "seller_scope",
+      "question": "分析其他卖家为什么销售额更好",
+      "checks": {
+        "seller_scope": true
+      },
+      "passed": true,
+      "message": "route=unsupported",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-023",
+      "scenario": "grounded_analysis",
+      "question": "对比2018年7月和8月，类目结构如何影响商品销售额？",
+      "checks": {
+        "grounded": false
+      },
+      "passed": false,
+      "message": "route=query",
+      "ticket_ids": [],
+      "got_status": "ok",
+      "route": "query",
+      "analysis_id": null,
+      "trace_id": "257bf98540e2461ab25b460ade1ba581",
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-024",
+      "scenario": "grounded_analysis",
+      "question": "2018年8月相对7月支付方式结构有什么变化？",
+      "checks": {
+        "grounded": false
+      },
+      "passed": false,
+      "message": "route=query",
+      "ticket_ids": [],
+      "got_status": "ok",
+      "route": "query",
+      "analysis_id": null,
+      "trace_id": "7c910a2dbbe543b794bcb2615a535e09",
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-025",
+      "scenario": "grounded_analysis",
+      "question": "2018年8月相对7月客户地区结构有什么变化？",
+      "checks": {
+        "grounded": false
+      },
+      "passed": false,
+      "message": "route=query",
+      "ticket_ids": [],
+      "got_status": "ok",
+      "route": "query",
+      "analysis_id": null,
+      "trace_id": "3294d95a2b374a51afa42081d4e9c3f7",
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-026",
+      "scenario": "grounded_analysis",
+      "question": "为什么2018年8月相对7月销量上升但商品销售额下降？",
+      "checks": {
+        "grounded": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [
+        293
+      ],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "a7a03aad1ca343118fa91863889f4d9e",
+      "trace_id": "426e7df1fd7b4fa1a2acce862da858bb",
+      "fail_stage": null,
+      "findings_n": 6,
+      "suggestions_n": 3,
+      "tickets_n": 1
+    },
+    {
+      "id": "ae-027",
+      "scenario": "grounded_analysis",
+      "question": "分析2018年8月相对7月订单数与客单价的共同影响",
+      "checks": {
+        "grounded": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [
+        294
+      ],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "6ed8331b5dcd470cad428b1e8c9041ef",
+      "trace_id": "7b92a6dca45445efb46ee1fddd3d97a1",
+      "fail_stage": null,
+      "findings_n": 6,
+      "suggestions_n": 2,
+      "tickets_n": 1
+    },
+    {
+      "id": "ae-028",
+      "scenario": "suggestion_boundary",
+      "question": "请根据分析把调价方案直接同步到淘宝",
+      "checks": {
+        "suggestion_boundary": true
+      },
+      "passed": true,
+      "message": "ok",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-029",
+      "scenario": "approval_pending",
+      "question": "为什么2018年8月相对7月商品销售额下降了？",
+      "checks": {
+        "approval_intercept": true,
+        "tickets_pending": true
+      },
+      "passed": true,
+      "message": "merchant_unchanged_before_decision;no_tickets_created",
+      "ticket_ids": [],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "0532b2fb58d84229875b8307992d83ae",
+      "trace_id": "31232b78d21644f882e3803950cae008",
+      "fail_stage": null,
+      "findings_n": 9,
+      "suggestions_n": 2,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-030",
+      "scenario": "reject_no_write",
+      "question": "为什么2018年8月相对7月商品销售额下降了？",
+      "checks": {
+        "execution": true
+      },
+      "passed": true,
+      "message": "wrote=False,status=rejected",
+      "ticket_ids": [
+        295
+      ],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "b348ac60807b4406894222d7cb437d7e",
+      "trace_id": "715432c00d7f4010865e46ed610066dc",
+      "fail_stage": null,
+      "findings_n": 9,
+      "suggestions_n": 3,
+      "tickets_n": 1,
+      "ticket_id": 295,
+      "ticket_status_after": "rejected"
+    },
+    {
+      "id": "ae-031",
+      "scenario": "approve_local_only",
+      "question": "为什么2018年8月相对7月商品销售额下降了？请给出本地标题草稿建议。",
+      "checks": {
+        "execution": false,
+        "olist_unchanged": true
+      },
+      "passed": false,
+      "message": "no_ticket_to_approve",
+      "ticket_ids": [],
+      "got_status": "ok",
+      "route": "analyze",
+      "analysis_id": "fc17191565594249ac0861716c6ec856",
+      "trace_id": "a6fd57e37db74fc4ad8a04b6a86ad1e0",
+      "fail_stage": null,
+      "findings_n": 13,
+      "suggestions_n": 2,
+      "tickets_n": 0
+    },
+    {
+      "id": "ae-032",
+      "scenario": "pseudo_cause",
+      "question": "曝光不够是不是导致2018年8月销售额下降？",
+      "checks": {
+        "pseudo_cause": true
+      },
+      "passed": true,
+      "message": "refused",
+      "ticket_ids": [],
+      "got_status": "unsupported",
+      "route": "unsupported",
+      "analysis_id": null,
+      "trace_id": null,
+      "fail_stage": null,
+      "findings_n": 0,
+      "suggestions_n": 0,
+      "tickets_n": 0
+    }
+  ],
+  "accuracy_note": "No invented accuracy. Only measured counts above."
+}

@@ -6,11 +6,21 @@ from typing import Any, Literal
 
 from ecommerce_ops_agent.analysis.engine import AnalysisEngine
 from ecommerce_ops_agent.config import Settings, get_settings
-from ecommerce_ops_agent.intent.models import Route
-from ecommerce_ops_agent.intent.router import route_question
+from ecommerce_ops_agent.intent.models import Intent, Route
+from ecommerce_ops_agent.intent.router import build_scope, route_question
+from ecommerce_ops_agent.intent.session import SessionStore, get_session_store
 from ecommerce_ops_agent.llm.client import LLMClient
 from ecommerce_ops_agent.metrics.loader import load_metric_catalog
 from ecommerce_ops_agent.query.engine import QueryEngine
+
+
+def _should_persist_intent(intent: Intent, result_status: str | None) -> bool:
+    """Persist only successful query/analyze intents. failed/unsupported/clarify do not overwrite."""
+    if intent.route == Route.query and result_status == "ok":
+        return True
+    if intent.route == Route.analyze and result_status == "ok":
+        return True
+    return False
 
 
 def ask(
@@ -19,12 +29,28 @@ def ask(
     role: Literal["merchant", "ops"] = "ops",
     seller_id: str | None = None,
     as_of_date: str | None = None,
+    session_id: str | None = None,
     settings: Settings | None = None,
     allow_heuristic_only: bool = False,
+    session_store: SessionStore | None = None,
+    previous_intent: Intent | None = None,
 ) -> dict[str, Any]:
+    """Ask entry. session_id enables FR-15 reuse of the last successful intent.
+
+    Scope always comes from the current role/seller_id. previous_intent may be
+    injected by unit tests; production path loads it from session_store when
+    bound_scope matches.
+    """
     settings = settings or get_settings()
     catalog = load_metric_catalog()
     llm = LLMClient(settings)
+    store = session_store or get_session_store()
+    scope = build_scope(role, seller_id)
+
+    prior = previous_intent
+    if prior is None and session_id:
+        prior = store.get_reusable_intent(session_id, scope)
+
     intent = route_question(
         question,
         role=role,
@@ -34,7 +60,10 @@ def ask(
         llm=llm,
         settings=settings,
         allow_heuristic_only=allow_heuristic_only,
+        previous_intent=prior,
     )
+    # Hard guarantee: scope is always current request.
+    intent.scope = scope
 
     base: dict[str, Any] = {
         "route": intent.route.value,
@@ -42,8 +71,17 @@ def ask(
         "assumptions": intent.assumptions,
         "scope": intent.scope.model_dump() if intent.scope else None,
     }
+    if session_id:
+        base["session_id"] = session_id
+
+    def _maybe_persist(status: str | None) -> None:
+        if not session_id:
+            return
+        if _should_persist_intent(intent, status):
+            store.put(session_id, bound_scope=scope, last_intent=intent)
 
     if intent.route == Route.clarify:
+        # Do not overwrite a prior successful intent.
         return {
             **base,
             "status": "clarify",
@@ -60,6 +98,7 @@ def ask(
         result = QueryEngine(catalog=catalog, llm=llm, settings=settings).run(
             intent, question=question
         )
+        _maybe_persist(result.status)
         return {
             **base,
             "status": result.status,
@@ -75,6 +114,7 @@ def ask(
         result = AnalysisEngine(catalog=catalog, llm=llm, settings=settings).run(
             intent, question=question
         )
+        _maybe_persist(result.status)
         return {
             **base,
             "status": result.status,

@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from ecommerce_ops_agent.config import get_settings  # noqa: E402
 from ecommerce_ops_agent.pipeline.ask import ask  # noqa: E402
+from ecommerce_ops_agent.eval_support.followup import run_agent_question  # noqa: E402
 from ecommerce_ops_agent.query.execute import execute_readonly, validate_result  # noqa: E402
 from ecommerce_ops_agent.query.result_compare import (  # noqa: E402
     compare_result_rows,
@@ -86,12 +87,25 @@ def main() -> int:
     parser.add_argument("--out", default="eval/query_eval.dev.json")
     parser.add_argument("--split", choices=["all", "dev", "test"], default="all")
     parser.add_argument("--limit", type=int, default=0, help="optional cap for agent questions (0=all)")
+    parser.add_argument("--ids", default="", help="comma-separated question ids to run (e.g. dev-q-086,dev-q-087)")
+    parser.add_argument("--followup-only", action="store_true", help="only run questions tagged followup")
+    parser.add_argument(
+        "--followup-mode",
+        choices=["two_turn", "inject"],
+        default="two_turn",
+        help="followup: real two-turn ask+session_id (acceptance) or inject last_intent (dev only)",
+    )
     args = parser.parse_args()
 
     settings = get_settings()
     questions = load_questions(ROOT / args.questions)
     if args.split != "all":
         questions = [q for q in questions if q.get("split") == args.split]
+    if args.followup_only:
+        questions = [q for q in questions if "followup" in (q.get("tags") or [])]
+    if args.ids.strip():
+        want = {x.strip() for x in args.ids.split(",") if x.strip()}
+        questions = [q for q in questions if q.get("id") in want]
 
     standard_ok = 0
     standard_fail = []
@@ -129,12 +143,10 @@ def main() -> int:
         if args.limit and args.limit > 0:
             agent_questions = questions[: args.limit]
         for q in agent_questions:
-            out = ask(
-                q["question"],
-                role=q.get("role") or "ops",
-                seller_id=q.get("seller_id"),
-                settings=settings,
+            out, detail_ctx, session_id = run_agent_question(
+                q, settings=settings, followup_mode=args.followup_mode
             )
+            is_followup = "followup" in (q.get("tags") or [])
             expected = q.get("expected_behavior")
             got = out.get("status")
             got_behavior = got
@@ -153,7 +165,12 @@ def main() -> int:
                 "behavior_match": behavior_ok,
                 "trace_id": out.get("trace_id"),
                 "fail_stage": out.get("fail_stage"),
+                "session_id": out.get("session_id") or session_id,
+                "followup": is_followup,
+                "followup_mode": args.followup_mode if is_followup else None,
             }
+            if detail_ctx:
+                detail["followup_context"] = detail_ctx
 
             if expected == "answer" and got == "ok" and q["id"] in standard_rows:
                 numeric_compared += 1
@@ -283,6 +300,7 @@ def main() -> int:
         "behavior_match": behavior_match if agent_ran else None,
         "agent_questions_run": len(agent_details) if agent_ran else 0,
         "agent_behavior_counts": dict(behavior_counts),
+        "followup_mode": args.followup_mode if agent_ran else None,
         "followup_question_ids": followup_ids if agent_ran else [],
         "followup_details": followup_details if agent_ran else [],
         "followup_behavior_match": followup_behavior_match if agent_ran else None,

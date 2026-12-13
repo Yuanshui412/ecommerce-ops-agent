@@ -21,7 +21,7 @@
 4. 审批门与本地执行（批准后写 merchant；商家范围隔离）
 5. 分析/执行评测集、失败案例归档、评测元数据
 
-未做（P1，tasks 第 10 节）：多轮追问、结构化指标直查外部接口。
+P1 已验收通过，变更已归档为 openspec/changes/archive/2026-12-13-p1-multi-turn-and-metric-direct-query：多轮追问（session_id + 上一轮意图合并；scope 只来自当前请求）与 POST /metrics/query 结构化指标直查（复用口径与问数引擎；AnalysisFetcher 仍进程内）。followup 086–090 需真实两轮评测，耗 key 前须审核同意。正确率只写实测。数据 CC BY-NC-SA 4.0；非淘宝/天猫店铺。
 
 ## 环境
 

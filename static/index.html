@@ -35,7 +35,7 @@
 </head>
 <body>
   <h1>电商经营问数 / 分析 Agent（本地开发界面）</h1>
-  <p class="muted">数据为 Olist 公开数据集或本地手写样例；不是淘宝/天猫真实店铺。可执行建议须人工批准后才写入本地商家库；拒绝不写库；写入不会同步任何电商平台。</p>
+  <p class="muted">同一浏览会话保持 session_id 支持多轮追问；切换角色或卖家会更换 session，避免串范围。数据为 Olist 公开数据集或本地手写样例；不是淘宝/天猫真实店铺。可执行建议须人工批准后才写入本地商家库；拒绝不写库；写入不会同步任何电商平台。</p>
 
   <div class="row">
     <label>角色
@@ -96,6 +96,20 @@
     let lastTraceId = null;
     let lastAnalysisId = null;
     let ticketState = {};
+    let sessionId = (crypto.randomUUID && crypto.randomUUID()) || ("sess-" + String(Date.now()));
+    let lastRole = null;
+    let lastSeller = null;
+
+    function ensureSessionForScope() {
+      const role = $("role").value;
+      const seller = $("seller_id").value.trim() || null;
+      if (lastRole !== null && (role !== lastRole || seller !== lastSeller)) {
+        sessionId = (crypto.randomUUID && crypto.randomUUID()) || ("sess-" + String(Date.now()));
+      }
+      lastRole = role;
+      lastSeller = seller;
+      return sessionId;
+    }
 
     function renderTable(columns, rows) {
       if (!columns || !columns.length) {
@@ -235,11 +249,13 @@
       $("answerCard").hidden = true;
       $("traceCard").hidden = true;
       ticketState = {};
+      ensureSessionForScope();
       const body = {
         question: $("question").value.trim(),
         role: $("role").value,
         seller_id: $("seller_id").value.trim() || null,
         as_of_date: $("as_of_date").value.trim() || null,
+        session_id: sessionId,
       };
       try {
         const res = await fetch("/ask", {
@@ -263,7 +279,7 @@
         renderTable(data.columns, data.rows);
         $("traceId").textContent = lastTraceId || "(无)";
         $("analysisId").textContent = lastAnalysisId || "(无)";
-        $("status").textContent = "status=" + (data.status || "") + " route=" + (data.route || "");
+        $("status").textContent = "status=" + (data.status || "") + " route=" + (data.route || "") + " session=" + (data.session_id || sessionId || "");
       } catch (err) {
         $("status").textContent = String(err);
         $("status").className = "err";

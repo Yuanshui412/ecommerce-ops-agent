@@ -1,0 +1,37 @@
+{
+  "success": {
+    "http_status": 200,
+    "status": "ok",
+    "route": "query",
+    "metric_id": "gmv",
+    "direct_query": true,
+    "sql": "SELECT SUM(price) AS gmv FROM olist.v_order_items WHERE order_purchase_timestamp >= '2018-07-01' AND order_purchase_timestamp < '2018-08-01' AND NOT order_status IN ('canceled', 'unavailable') AND is_canceled_or_unavailable = FALSE LIMIT 200",
+    "rows": [
+      {
+        "gmv": 878044.27
+      }
+    ],
+    "columns": [
+      "gmv"
+    ],
+    "trace_id": "4c2ad7eab93b423dab450bb01ef799af",
+    "scope": {
+      "role": "ops",
+      "seller_id": null
+    },
+    "answer": "结果：gmv = 878044.27\n口径[gmv] 商品销售额：商品明细价合计，不含运费，排除 canceled 与 unavailable。；公式 SUM(price)；单位 BRL。\n默认过滤：order_status NOT IN ('canceled', 'unavailable'); is_canceled_or_unavailable = FALSE\n注意：默认不含运费; 排除 canceled / unavailable\n时间范围：2018-07-01 ~ 2018-07-31（基准日 2018-08-31）\n范围：角色=ops，全平台\n假设/声明：相对时间按数据基准日 2018-08-31 解释\n假设/声明：实际时间范围 2018-07-01 ~ 2018-07-31\n假设/声明：结构化直查 metric_id=gmv，已跳过自然语言意图理解\n假设/声明：默认商品销售额不含运费，已排除 canceled/unavailable\n可核对 SQL 已附；数字均来自查询结果，非模型编造。",
+    "fail_stage": null
+  },
+  "unknown_metric": {
+    "http_status": 400,
+    "body": {
+      "detail": "未知 metric_id: not_a_real_metric"
+    }
+  },
+  "merchant_missing_seller": {
+    "http_status": 400,
+    "body": {
+      "detail": "merchant role requires seller_id"
+    }
+  }
+}

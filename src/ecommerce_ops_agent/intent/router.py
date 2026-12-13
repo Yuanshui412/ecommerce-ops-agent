@@ -41,6 +41,13 @@ from ecommerce_ops_agent.intent.time_resolve import (
     resolve_relative_time,
     time_assumption_texts,
 )
+from ecommerce_ops_agent.intent.merge import (
+    looks_like_bare_followup,
+    merge_intent_fields,
+    resolve_bare_month_followup,
+    missing_context_clarify,
+    summarize_intent_for_prompt,
+)
 from ecommerce_ops_agent.intent.unsupported import (
     detect_irrelevant,
     detect_merchant_cross_seller,
@@ -414,6 +421,7 @@ def route_question(
     llm: LLMClient | None = None,
     settings: Settings | None = None,
     allow_heuristic_only: bool = False,
+    previous_intent: Intent | None = None,
 ) -> Intent:
     settings = settings or get_settings()
     as_of = as_of_date or settings.as_of_date
@@ -424,6 +432,10 @@ def route_question(
     early = _heuristic_intent(question, scope, as_of)
     if early:
         return early
+
+    # Bare follow-up without reusable prior intent: do not invent context.
+    if previous_intent is None and looks_like_bare_followup(question):
+        return missing_context_clarify(scope=scope)
 
     if allow_heuristic_only or not (llm or LLMClient(settings)).available:
         # Without LLM: only safe deterministic routes
@@ -438,12 +450,19 @@ def route_question(
         )
 
     client = llm or LLMClient(settings)
+    prior_block = ""
+    if previous_intent is not None:
+        prior_block = (chr(10) * 2) + summarize_intent_for_prompt(previous_intent) + chr(10)
     user = (
-        f"口径目录:\n{catalog.prompt_catalog()}\n\n"
-        f"用户问题: {question}\n"
-        f"基准日: {as_of}\n"
-        "只输出 JSON。"
+        "口径目录:" + chr(10)
+        + catalog.prompt_catalog()
+        + chr(10) + chr(10)
+        + prior_block
+        + "用户问题: " + str(question) + chr(10)
+        + "基准日: " + str(as_of) + chr(10)
+        + '只输出 JSON。'
     )
+
     try:
         raw = client.chat_json(system=INTENT_SYSTEM, user=user, temperature=0)
     except LLMError:
@@ -469,7 +488,7 @@ def route_question(
             raw_model=raw if isinstance(raw, dict) else None,
         )
 
-    return assemble_intent(
+    intent = assemble_intent(
         model_out,
         scope=scope,
         as_of=as_of,
@@ -479,6 +498,25 @@ def route_question(
         valid_start=valid_start,
         valid_end=valid_end,
     )
+
+    if previous_intent is not None:
+        intent = merge_intent_fields(previous_intent, intent, scope=scope, question=question)
+        intent = resolve_bare_month_followup(intent, previous_intent, question=question)
+        # Re-apply time resolution after merge so retained expressions convert.
+        # Explicit start/end set above are kept by resolve_relative_time.
+        prefer_valid = bool(question and looks_like_period_trend(question))
+        intent = _apply_time(
+            intent,
+            as_of,
+            valid_start=valid_start,
+            valid_end=valid_end,
+            prefer_valid_period=prefer_valid,
+        )
+        # Ensure scope remains the current request scope after merge/time.
+        intent.scope = scope
+
+    return intent
+
 
 
 def _iso_day_before(iso_day: str) -> str:

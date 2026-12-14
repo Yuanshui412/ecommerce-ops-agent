@@ -36,3 +36,6 @@ tmp/
 
 # Pi local install
 tools/node_modules/
+
+# Local scratch: temp scripts, probes, and review dumps
+_tmp_agent/

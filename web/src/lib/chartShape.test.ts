@@ -7,7 +7,7 @@ import {
   pickGroupedBarKeys,
 } from "./chartShape"
 
-/** Excerpt from _tmp_agent/eval_73_Q3_report_rerun_raw.json (no live model). */
+/** Excerpt from tests/fixtures/eval_73_Q3_report_rerun_raw.json (no live model). */
 const savedReportTables = [
   {
     title: "gmv_by_category",

@@ -1,0 +1,767 @@
+{
+  "route": "report",
+  "intent": {
+    "route": "report",
+    "metrics": [
+      "gmv",
+      "gmv_with_freight",
+      "order_count",
+      "units_sold",
+      "aov",
+      "unit_price",
+      "cancel_rate",
+      "avg_review_score",
+      "bad_review_rate",
+      "late_delivery_rate"
+    ],
+    "time_range": {
+      "start": "2018-07-01",
+      "end": "2018-07-31",
+      "expression": "2018年7月",
+      "as_of_date": "2018-08-31",
+      "is_default": false
+    },
+    "time_expression": "2018年7月",
+    "compare_with": null,
+    "dimensions": [],
+    "filters": {},
+    "order_by": [],
+    "limit": null,
+    "analysis_focus": [
+      "经营报告",
+      "核心指标总览",
+      "趋势图表",
+      "占比结构图表"
+    ],
+    "assumptions": [
+      "按自然月 2018-07-01 至 2018-07-31 统计",
+      "商品销售额默认不含运费并排除 canceled/unavailable",
+      "客单价默认口径为含运费成交额 / 订单数",
+      "取消率分母为同期全部订单",
+      "评分/差评率默认不过滤订单状态",
+      "延迟送达率分母仅含有送达时间的订单",
+      "相对时间按数据基准日 2018-08-31 解释",
+      "实际时间范围 2018-07-01 ~ 2018-07-31",
+      "默认商品销售额不含运费，已排除 canceled/unavailable",
+      "客单价默认口径：含运费成交额 / 订单数"
+    ],
+    "clarify": null,
+    "unsupported_reason": null,
+    "scope": {
+      "role": "merchant",
+      "seller_id": "6560211a19b47992c3666cc44a7e94c0"
+    },
+    "raw_model": {
+      "route": "report",
+      "metrics": [
+        "gmv",
+        "gmv_with_freight",
+        "order_count",
+        "units_sold",
+        "aov",
+        "unit_price",
+        "cancel_rate",
+        "avg_review_score",
+        "bad_review_rate",
+        "late_delivery_rate"
+      ],
+      "time_expression": "2018年7月",
+      "time_start": "2018-07-01",
+      "time_end": "2018-07-31",
+      "compare_with": null,
+      "dimensions": [],
+      "filters": {},
+      "order_by": [],
+      "limit": null,
+      "analysis_focus": [
+        "经营报告",
+        "核心指标总览",
+        "趋势图表",
+        "占比结构图表"
+      ],
+      "assumptions": [
+        "按自然月 2018-07-01 至 2018-07-31 统计",
+        "商品销售额默认不含运费并排除 canceled/unavailable",
+        "客单价默认口径为含运费成交额 / 订单数",
+        "取消率分母为同期全部订单",
+        "评分/差评率默认不过滤订单状态",
+        "延迟送达率分母仅含有送达时间的订单"
+      ],
+      "clarify_question": null,
+      "clarify_options": [],
+      "unsupported_reason": null
+    }
+  },
+  "assumptions": [
+    "数据基准日 2018-08-31",
+    "角色 merchant，卖家 6560211a19b47992c3666cc44a7e94c0",
+    "报告周期 2018-07-01 ~ 2018-07-31",
+    "环比基期 2018-06-01 ~ 2018-06-30（由报告周期前移一个月）"
+  ],
+  "scope": {
+    "role": "merchant",
+    "seller_id": "6560211a19b47992c3666cc44a7e94c0"
+  },
+  "status": "ok",
+  "answer": "经营报告\n- 周期：2018-07-01 ~ 2018-07-31\n- 数据基准日：2018-08-31\n- 角色与卖家范围：merchant / 6560211a19b47992c3666cc44a7e94c0\n\n结构化结果含可画图表的数据表（形态：bar、grouped_bar）；图表数值取自同次已校验查询的 rows。\n- 表 gmv_by_category: result_shape=ranking_or_category, chart_kind=bar, rows=4\n- 表 gmv_period_compare: result_shape=period_compare, chart_kind=grouped_bar, rows=2\n结论必须引用查询结果。\n\n分析结论（均已绑定取数依据）：\n- [gmv] 2018年7月商品销售额为13481.0，较2018年6月的11369.0增长约18.6%，本月销售额规模明显高于基期。 (值=13481.0, 时间=2018-07-01~2018-07-31)\n- [order_count] 2018年7月订单量为200.0，较6月的160.0增长25.0%，销售额增长主要由订单量增加贡献。 (值=200.0, 时间=2018-07-01~2018-07-31)\n- [aov] 2018年7月客单价为83.86105，低于6月的87.0605，下降约3.7%，对销售额增长形成一定抵消。 (值=83.86105, 时间=2018-07-01~2018-07-31)\n- [unit_price] 2018年7月件单价为63.89099526066351，较6月的66.49下降约3.9%。 (值=63.89099526066351, 时间=2018-07-01~2018-07-31)\n- [units_sold] 2018年7月销量为211.0件，较6月的171.0件增长约23.4%，销量扩张与订单量增长方向一致。 (值=211.0, 时间=2018-07-01~2018-07-31)\n- [gmv] 类目结构中 watches_gifts 为绝对主力：2018年7月商品销售额12301.0，较6月的10466.0增长约17.5%，占本月全店销售额约91.3%，店铺销售额高度集中于该单一类目。 (值=12301.0, 时间=2018-07-01~2018-07-31)\n- [gmv] 第二大类目 fashion_bags_accessories 2018年7月商品销售额1003.0，较6月的903.0增长约11.1%，规模远小于 watches_gifts。 (值=1003.0, 时间=2018-07-01~2018-07-31)\n- [gmv] 2018年7月新增 computers_accessories 与 perfumery 两个类目贡献商品销售额114.0与63.0，基期取数中未见对应类目记录，类目结构出现小幅扩增。 (值=114.0, 时间=2018-07-01~2018-07-31)\n- [gmv] 客户地区结构中 SP 为最大销售地区：2018年7月商品销售额5474.0，较6月的5002.0增长约9.4%，占本月全店销售额约40.6%。 (值=5474.0, 时间=2018-07-01~2018-07-31)\n- [gmv] 客户地区 MG 2018年7月商品销售额2025.0，较6月的1313.0增长约54.2%，为增幅最大的主要地区之一。 (值=2025.0, 时间=2018-07-01~2018-07-31)\n- [gmv] 客户地区 PE 2018年7月商品销售额864.0，而6月仅35.0，地区销售贡献出现大幅跃升。 (值=864.0, 时间=2018-07-01~2018-07-31)\n- [gmv] 客户地区 PR 2018年7月商品销售额860.0，较6月的332.0增长约159.0%。 (值=860.0, 时间=2018-07-01~2018-07-31)\n- [gmv] 客户地区 RJ 2018年7月商品销售额1023.0，较6月的1705.0下降约40.0%，是本月主要地区中降幅最明显的一个，对整体增长形成拖累。 (值=1023.0, 时间=2018-07-01~2018-07-31)\n\n建议：\n- (readonly) 建议在2018年7月经营报告中加入以下图表：①6月与7月商品销售额、订单量、客单价三组对比柱状图（依据f1/f2/f3）；②类目销售额占比饼图，突出 watches_gifts 占全店约91.3%（依据f6）；③主要客户地区销售额对比图，展示SP/MG/PE/PR/RJ（依据f9/f10/f11/f12/f13）。\n- (readonly) watches_gifts 单类目占本月全店商品销售额约91.3%，建议业务方人工复核该单一类目依赖的经营风险，并关注 fashion_bags_accessories 等第二梯队类目的承接情况。\n- (readonly) RJ 地区7月商品销售额较6月下降约40.0%，建议人工抽查 RJ 地区订单明细，确认是否存在异常取消或客户结构变化。\n- (executable) 针对客单价下降约3.7%、件单价下降约3.9%，建议运营立项：梳理提升客单价的运营动作，并设定下月跟踪指标。 [待审批 ticket_id=655]\n- (executable) 针对本月新增的 computers_accessories 与 perfumery 两个类目（销售额114与63），建议运营做小规模跟进复盘，判断是否延续上新。 [待审批 ticket_id=656]\n- (executable) 针对 MG、PR、PE 地区销售额显著增长（分别+54.2%、+159.0%与基数由35升至864），建议运营复盘增长来源并整理可复用经验。 [待审批 ticket_id=657]",
+  "period": {
+    "start": "2018-07-01",
+    "end": "2018-07-31",
+    "expression": "2018-07"
+  },
+  "as_of_date": "2018-08-31",
+  "tables": [
+    {
+      "metric_id": "gmv",
+      "title": "gmv",
+      "status": "ok",
+      "columns": [
+        "seller_id",
+        "gmv"
+      ],
+      "rows": [
+        {
+          "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+          "gmv": 13481
+        }
+      ],
+      "sql": "SELECT seller_id, SUM(price) AS gmv FROM olist.v_order_items WHERE seller_id = '6560211a19b47992c3666cc44a7e94c0' AND NOT order_status IN ('canceled', 'unavailable') AND is_canceled_or_unavailable = FALSE AND order_purchase_timestamp >= '2018-07-01' AND order_purchase_timestamp < '2018-08-01' GROUP BY seller_id LIMIT 200",
+      "trace_id": "3cc66f98f43941da8598eaecc93d61fb",
+      "result_shape": "scalar",
+      "chart_kind": "none",
+      "intent_dimensions": [],
+      "compare_with": null
+    },
+    {
+      "metric_id": "order_count",
+      "title": "order_count",
+      "status": "ok",
+      "columns": [
+        "seller_id",
+        "order_count"
+      ],
+      "rows": [
+        {
+          "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+          "order_count": 200
+        }
+      ],
+      "sql": "SELECT seller_id, COUNT(DISTINCT order_id) AS order_count FROM olist.v_order_items WHERE seller_id = '6560211a19b47992c3666cc44a7e94c0' AND is_canceled_or_unavailable = FALSE AND order_purchase_timestamp >= CAST('2018-07-01 00:00:00' AS TIMESTAMP) AND order_purchase_timestamp < CAST('2018-08-01 00:00:00' AS TIMESTAMP) GROUP BY seller_id LIMIT 200",
+      "trace_id": "d49ed520da2d4053af62d97f057b004f",
+      "result_shape": "scalar",
+      "chart_kind": "none",
+      "intent_dimensions": [],
+      "compare_with": null
+    },
+    {
+      "metric_id": "aov",
+      "title": "aov",
+      "status": "ok",
+      "columns": [
+        "seller_id",
+        "aov"
+      ],
+      "rows": [
+        {
+          "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+          "aov": 83.86105
+        }
+      ],
+      "sql": "SELECT seller_id, SUM(price_with_freight) / NULLIF(COUNT(DISTINCT order_id), 0) AS aov FROM olist.v_order_items WHERE seller_id = '6560211a19b47992c3666cc44a7e94c0' AND is_canceled_or_unavailable = FALSE AND order_purchase_timestamp >= '2018-07-01' AND order_purchase_timestamp < '2018-08-01' GROUP BY seller_id LIMIT 200",
+      "trace_id": "1c9673cff6e44d99a97a6f039cd03c36",
+      "result_shape": "scalar",
+      "chart_kind": "none",
+      "intent_dimensions": [],
+      "compare_with": null
+    },
+    {
+      "metric_id": "gmv",
+      "title": "gmv_by_category",
+      "status": "ok",
+      "columns": [
+        "seller_id",
+        "category",
+        "gmv"
+      ],
+      "rows": [
+        {
+          "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+          "category": "computers_accessories",
+          "gmv": 114
+        },
+        {
+          "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+          "category": "fashion_bags_accessories",
+          "gmv": 1003
+        },
+        {
+          "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+          "category": "perfumery",
+          "gmv": 63
+        },
+        {
+          "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+          "category": "watches_gifts",
+          "gmv": 12301
+        }
+      ],
+      "sql": "SELECT seller_id, category, SUM(price) AS gmv FROM olist.v_order_items WHERE seller_id = '6560211a19b47992c3666cc44a7e94c0' AND is_canceled_or_unavailable = FALSE AND order_purchase_timestamp >= '2018-07-01' AND order_purchase_timestamp < '2018-08-01' GROUP BY seller_id, category LIMIT 200",
+      "trace_id": "1bf143bf3e324816bc32d8c4b19e888e",
+      "result_shape": "ranking_or_category",
+      "chart_kind": "bar",
+      "intent_dimensions": [
+        "category"
+      ],
+      "compare_with": null
+    },
+    {
+      "metric_id": "gmv",
+      "title": "gmv_period_compare",
+      "status": "ok",
+      "columns": [
+        "period",
+        "gmv"
+      ],
+      "rows": [
+        {
+          "period": "本期",
+          "gmv": 13481
+        },
+        {
+          "period": "上期",
+          "gmv": 11369
+        }
+      ],
+      "sql": {
+        "current": "SELECT seller_id, SUM(price) AS gmv FROM olist.v_order_items WHERE seller_id = '6560211a19b47992c3666cc44a7e94c0' AND NOT order_status IN ('canceled', 'unavailable') AND is_canceled_or_unavailable = FALSE AND order_purchase_timestamp >= '2018-07-01' AND order_purchase_timestamp < '2018-08-01' GROUP BY seller_id LIMIT 200",
+        "baseline": "SELECT seller_id, SUM(price) AS gmv FROM olist.v_order_items WHERE seller_id = '6560211a19b47992c3666cc44a7e94c0' AND is_canceled_or_unavailable = FALSE AND order_purchase_timestamp >= '2018-06-01' AND order_purchase_timestamp < '2018-07-01' GROUP BY seller_id LIMIT 200"
+      },
+      "trace_id": "3cc66f98f43941da8598eaecc93d61fb",
+      "baseline_trace_id": "8aca45c6121d42ccb3822e46cd2cb757",
+      "result_shape": "period_compare",
+      "chart_kind": "grouped_bar",
+      "intent_dimensions": [],
+      "compare_with": "previous_period",
+      "source": "validated_period_queries"
+    }
+  ],
+  "columns": [
+    "seller_id",
+    "category",
+    "gmv"
+  ],
+  "rows": [
+    {
+      "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+      "category": "computers_accessories",
+      "gmv": 114
+    },
+    {
+      "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+      "category": "fashion_bags_accessories",
+      "gmv": 1003
+    },
+    {
+      "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+      "category": "perfumery",
+      "gmv": 63
+    },
+    {
+      "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+      "category": "watches_gifts",
+      "gmv": 12301
+    }
+  ],
+  "result_shape": "ranking_or_category",
+  "chart_kind": "bar",
+  "chartable_tables": [
+    {
+      "title": "gmv_by_category",
+      "result_shape": "ranking_or_category",
+      "chart_kind": "bar",
+      "rows_n": 4,
+      "trace_id": "1bf143bf3e324816bc32d8c4b19e888e"
+    },
+    {
+      "title": "gmv_period_compare",
+      "result_shape": "period_compare",
+      "chart_kind": "grouped_bar",
+      "rows_n": 2,
+      "trace_id": "3cc66f98f43941da8598eaecc93d61fb"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "f1",
+      "statement": "2018年7月商品销售额为13481.0，较2018年6月的11369.0增长约18.6%，本月销售额规模明显高于基期。",
+      "metric_id": "gmv",
+      "metric_name": "商品销售额",
+      "value": 13481.0,
+      "cited_value": 13481.0,
+      "relative_change": 0.186,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t01:scalar",
+        "t02:scalar"
+      ],
+      "query_trace_ids": [
+        "67f7655378164f53a063e4a18bf8c1ba"
+      ],
+      "unit": "BRL"
+    },
+    {
+      "finding_id": "f2",
+      "statement": "2018年7月订单量为200.0，较6月的160.0增长25.0%，销售额增长主要由订单量增加贡献。",
+      "metric_id": "order_count",
+      "metric_name": "订单数",
+      "value": 200.0,
+      "cited_value": 200.0,
+      "relative_change": 0.25,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t03:scalar",
+        "t04:scalar"
+      ],
+      "query_trace_ids": [
+        "b920c461675d4b4981a284d22beb3a01"
+      ],
+      "unit": "count"
+    },
+    {
+      "finding_id": "f3",
+      "statement": "2018年7月客单价为83.86105，低于6月的87.0605，下降约3.7%，对销售额增长形成一定抵消。",
+      "metric_id": "aov",
+      "metric_name": "客单价",
+      "value": 83.86105,
+      "cited_value": 83.86105,
+      "relative_change": -0.037,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t05:scalar",
+        "t06:scalar"
+      ],
+      "query_trace_ids": [
+        "f981c426c40b403dbb42139aff71e8b0"
+      ],
+      "unit": "BRL"
+    },
+    {
+      "finding_id": "f4",
+      "statement": "2018年7月件单价为63.89099526066351，较6月的66.49下降约3.9%。",
+      "metric_id": "unit_price",
+      "metric_name": "件单价",
+      "value": 63.89099526066351,
+      "cited_value": 63.89099526066351,
+      "relative_change": -0.039,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t07:scalar",
+        "t08:scalar"
+      ],
+      "query_trace_ids": [
+        "4c0e18855d4f43cfb1af13f8658a91f7"
+      ],
+      "unit": "BRL"
+    },
+    {
+      "finding_id": "f5",
+      "statement": "2018年7月销量为211.0件，较6月的171.0件增长约23.4%，销量扩张与订单量增长方向一致。",
+      "metric_id": "units_sold",
+      "metric_name": "销量",
+      "value": 211.0,
+      "cited_value": 211.0,
+      "relative_change": 0.234,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t09:scalar",
+        "t10:scalar"
+      ],
+      "query_trace_ids": [
+        "195fdadba34d42afaa561d5d56cf7b8d"
+      ],
+      "unit": "count"
+    },
+    {
+      "finding_id": "f6",
+      "statement": "类目结构中 watches_gifts 为绝对主力：2018年7月商品销售额12301.0，较6月的10466.0增长约17.5%，占本月全店销售额约91.3%，店铺销售额高度集中于该单一类目。",
+      "metric_id": "gmv",
+      "metric_name": "商品销售额",
+      "value": 12301.0,
+      "cited_value": 12301.0,
+      "relative_change": 0.175,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t11:r0",
+        "t12:r0",
+        "t01:scalar"
+      ],
+      "query_trace_ids": [
+        "3089fff8b7ae4951b4242ba9afc163dc"
+      ],
+      "unit": "BRL"
+    },
+    {
+      "finding_id": "f7",
+      "statement": "第二大类目 fashion_bags_accessories 2018年7月商品销售额1003.0，较6月的903.0增长约11.1%，规模远小于 watches_gifts。",
+      "metric_id": "gmv",
+      "metric_name": "商品销售额",
+      "value": 1003.0,
+      "cited_value": 1003.0,
+      "relative_change": 0.111,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t11:r1",
+        "t12:r1"
+      ],
+      "query_trace_ids": [
+        "3089fff8b7ae4951b4242ba9afc163dc"
+      ],
+      "unit": "BRL"
+    },
+    {
+      "finding_id": "f8",
+      "statement": "2018年7月新增 computers_accessories 与 perfumery 两个类目贡献商品销售额114.0与63.0，基期取数中未见对应类目记录，类目结构出现小幅扩增。",
+      "metric_id": "gmv",
+      "metric_name": "商品销售额",
+      "value": 114.0,
+      "cited_value": 114.0,
+      "relative_change": null,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t11:r2",
+        "t11:r3"
+      ],
+      "query_trace_ids": [
+        "3089fff8b7ae4951b4242ba9afc163dc"
+      ],
+      "unit": "BRL"
+    },
+    {
+      "finding_id": "f9",
+      "statement": "客户地区结构中 SP 为最大销售地区：2018年7月商品销售额5474.0，较6月的5002.0增长约9.4%，占本月全店销售额约40.6%。",
+      "metric_id": "gmv",
+      "metric_name": "商品销售额",
+      "value": 5474.0,
+      "cited_value": 5474.0,
+      "relative_change": 0.094,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t13:r19",
+        "t14:r20",
+        "t01:scalar"
+      ],
+      "query_trace_ids": [
+        "69c38d30ee31401ba1adcce7a1a3e1ee"
+      ],
+      "unit": "BRL"
+    },
+    {
+      "finding_id": "f10",
+      "statement": "客户地区 MG 2018年7月商品销售额2025.0，较6月的1313.0增长约54.2%，为增幅最大的主要地区之一。",
+      "metric_id": "gmv",
+      "metric_name": "商品销售额",
+      "value": 2025.0,
+      "cited_value": 2025.0,
+      "relative_change": 0.542,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t13:r8",
+        "t14:r7"
+      ],
+      "query_trace_ids": [
+        "69c38d30ee31401ba1adcce7a1a3e1ee"
+      ],
+      "unit": "BRL"
+    },
+    {
+      "finding_id": "f11",
+      "statement": "客户地区 PE 2018年7月商品销售额864.0，而6月仅35.0，地区销售贡献出现大幅跃升。",
+      "metric_id": "gmv",
+      "metric_name": "商品销售额",
+      "value": 864.0,
+      "cited_value": 864.0,
+      "relative_change": 23.686,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t13:r12",
+        "t14:r12"
+      ],
+      "query_trace_ids": [
+        "69c38d30ee31401ba1adcce7a1a3e1ee"
+      ],
+      "unit": "BRL"
+    },
+    {
+      "finding_id": "f12",
+      "statement": "客户地区 PR 2018年7月商品销售额860.0，较6月的332.0增长约159.0%。",
+      "metric_id": "gmv",
+      "metric_name": "商品销售额",
+      "value": 860.0,
+      "cited_value": 860.0,
+      "relative_change": 1.59,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t13:r13",
+        "t14:14"
+      ],
+      "query_trace_ids": [
+        "69c38d30ee31401ba1adcce7a1a3e1ee"
+      ],
+      "unit": "BRL"
+    },
+    {
+      "finding_id": "f13",
+      "statement": "客户地区 RJ 2018年7月商品销售额1023.0，较6月的1705.0下降约40.0%，是本月主要地区中降幅最明显的一个，对整体增长形成拖累。",
+      "metric_id": "gmv",
+      "metric_name": "商品销售额",
+      "value": 1023.0,
+      "cited_value": 1023.0,
+      "relative_change": -0.4,
+      "time_range": {
+        "start": "2018-07-01",
+        "end": "2018-07-31"
+      },
+      "evidence_ids": [
+        "t13:r14",
+        "t14:r15"
+      ],
+      "query_trace_ids": [
+        "69c38d30ee31401ba1adcce7a1a3e1ee"
+      ],
+      "unit": "BRL"
+    }
+  ],
+  "suggestions": [
+    {
+      "suggestion_id": "s_report_viz",
+      "kind": "readonly",
+      "text": "建议在2018年7月经营报告中加入以下图表：①6月与7月商品销售额、订单量、客单价三组对比柱状图（依据f1/f2/f3）；②类目销售额占比饼图，突出 watches_gifts 占全店约91.3%（依据f6）；③主要客户地区销售额对比图，展示SP/MG/PE/PR/RJ（依据f9/f10/f11/f12/f13）。",
+      "basis_finding_ids": [
+        "f1",
+        "f2",
+        "f3",
+        "f6",
+        "f9",
+        "f10",
+        "f11",
+        "f12",
+        "f13"
+      ]
+    },
+    {
+      "suggestion_id": "s_category_risk",
+      "kind": "readonly",
+      "text": "watches_gifts 单类目占本月全店商品销售额约91.3%，建议业务方人工复核该单一类目依赖的经营风险，并关注 fashion_bags_accessories 等第二梯队类目的承接情况。",
+      "basis_finding_ids": [
+        "f6",
+        "f7"
+      ]
+    },
+    {
+      "suggestion_id": "s_rj_check",
+      "kind": "readonly",
+      "text": "RJ 地区7月商品销售额较6月下降约40.0%，建议人工抽查 RJ 地区订单明细，确认是否存在异常取消或客户结构变化。",
+      "basis_finding_ids": [
+        "f13"
+      ]
+    },
+    {
+      "suggestion_id": "s_aov_action",
+      "kind": "executable",
+      "text": "针对客单价下降约3.7%、件单价下降约3.9%，建议运营立项：梳理提升客单价的运营动作，并设定下月跟踪指标。",
+      "basis_finding_ids": [
+        "f3",
+        "f4",
+        "f2"
+      ],
+      "action_type": "action_item",
+      "payload": {
+        "body": "基于2018年7月客单价83.86（较6月下降约3.7%）与件单价63.89（下降约3.9%），请运营团队立项梳理提升客单价的运营动作，并设定下月跟踪指标。",
+        "role": "ops",
+        "seller_id": "6560211a19b47992c3666cc44a7e94c0"
+      },
+      "ticket_id": 655,
+      "ticket_status": "pending_approval"
+    },
+    {
+      "suggestion_id": "s_new_cat_action",
+      "kind": "executable",
+      "text": "针对本月新增的 computers_accessories 与 perfumery 两个类目（销售额114与63），建议运营做小规模跟进复盘，判断是否延续上新。",
+      "basis_finding_ids": [
+        "f8",
+        "f7"
+      ],
+      "action_type": "action_item",
+      "payload": {
+        "body": "2018年7月新增 computers_accessories（114 BRL）与 perfumery（63 BRL）两个类目，建议运营做小规模跟进复盘，判断是否延续上新。",
+        "role": "ops",
+        "seller_id": "6560211a19b47992c3666cc44a7e94c0"
+      },
+      "ticket_id": 656,
+      "ticket_status": "pending_approval"
+    },
+    {
+      "suggestion_id": "s_growth_review",
+      "kind": "executable",
+      "text": "针对 MG、PR、PE 地区销售额显著增长（分别+54.2%、+159.0%与基数由35升至864），建议运营复盘增长来源并整理可复用经验。",
+      "basis_finding_ids": [
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "action_type": "action_item",
+      "payload": {
+        "body": "基于2018年7月MG销售额+54.2%、PR +159.0%、PE由35.0升至864.0，请运营复盘这些地区的增长来源（订单与商品结构），整理可复用经验。",
+        "role": "ops",
+        "seller_id": "6560211a19b47992c3666cc44a7e94c0"
+      },
+      "ticket_id": 657,
+      "ticket_status": "pending_approval"
+    }
+  ],
+  "tickets": [
+    {
+      "action_type": "action_item",
+      "payload": {
+        "body": "基于2018年7月客单价83.86（较6月下降约3.7%）与件单价63.89（下降约3.9%），请运营团队立项梳理提升客单价的运营动作，并设定下月跟踪指标。",
+        "role": "ops",
+        "seller_id": "6560211a19b47992c3666cc44a7e94c0"
+      },
+      "status": "pending_approval",
+      "analysis_id": "3d614ae7169d4148b142243a74638270",
+      "basis_summary": "针对客单价下降约3.7%、件单价下降约3.9%，建议运营立项：梳理提升客单价的运营动作，并设定下月跟踪指标。",
+      "id": 655,
+      "created_at": "2026-12-14T12:12:24.679634+00:00",
+      "expires_at": "2026-12-21T12:12:24.679634+00:00",
+      "persisted": true
+    },
+    {
+      "action_type": "action_item",
+      "payload": {
+        "body": "2018年7月新增 computers_accessories（114 BRL）与 perfumery（63 BRL）两个类目，建议运营做小规模跟进复盘，判断是否延续上新。",
+        "role": "ops",
+        "seller_id": "6560211a19b47992c3666cc44a7e94c0"
+      },
+      "status": "pending_approval",
+      "analysis_id": "3d614ae7169d4148b142243a74638270",
+      "basis_summary": "针对本月新增的 computers_accessories 与 perfumery 两个类目（销售额114与63），建议运营做小规模跟进复盘，判断是否延续上新。",
+      "id": 656,
+      "created_at": "2026-12-14T12:12:24.717852+00:00",
+      "expires_at": "2026-12-21T12:12:24.717852+00:00",
+      "persisted": true
+    },
+    {
+      "action_type": "action_item",
+      "payload": {
+        "body": "基于2018年7月MG销售额+54.2%、PR +159.0%、PE由35.0升至864.0，请运营复盘这些地区的增长来源（订单与商品结构），整理可复用经验。",
+        "role": "ops",
+        "seller_id": "6560211a19b47992c3666cc44a7e94c0"
+      },
+      "status": "pending_approval",
+      "analysis_id": "3d614ae7169d4148b142243a74638270",
+      "basis_summary": "针对 MG、PR、PE 地区销售额显著增长（分别+54.2%、+159.0%与基数由35升至864），建议运营复盘增长来源并整理可复用经验。",
+      "id": 657,
+      "created_at": "2026-12-14T12:12:24.735068+00:00",
+      "expires_at": "2026-12-21T12:12:24.735068+00:00",
+      "persisted": true
+    }
+  ],
+  "analysis_id": "3d614ae7169d4148b142243a74638270",
+  "query_trace_ids": [
+    "3cc66f98f43941da8598eaecc93d61fb",
+    "d49ed520da2d4053af62d97f057b004f",
+    "1c9673cff6e44d99a97a6f039cd03c36",
+    "1bf143bf3e324816bc32d8c4b19e888e",
+    "8aca45c6121d42ccb3822e46cd2cb757",
+    "67f7655378164f53a063e4a18bf8c1ba",
+    "f182d03a0f9a4eb9908a53a30fee2a9b",
+    "b920c461675d4b4981a284d22beb3a01",
+    "4454cd2d8a524b42906c513d2ac111b7",
+    "f981c426c40b403dbb42139aff71e8b0",
+    "c51db6aea1614458a9316f064664f4c0",
+    "4c0e18855d4f43cfb1af13f8658a91f7",
+    "9f27acaf93eb48ffaf010192a26a7b99",
+    "195fdadba34d42afaa561d5d56cf7b8d",
+    "ce7ccdc7570c483a861942e47fd050a9",
+    "3089fff8b7ae4951b4242ba9afc163dc",
+    "8350e3b7f03e4673971831c7e5791cf1",
+    "69c38d30ee31401ba1adcce7a1a3e1ee",
+    "3091a8665fdb49c48e79434516d4100c"
+  ],
+  "trace_id": "3cc66f98f43941da8598eaecc93d61fb",
+  "export_supported": false,
+  "schedule_supported": false,
+  "save_supported": false,
+  "share_supported": false,
+  "pi_prose_ignored_for_truth": true,
+  "pi_prose_excerpt": "## 2018年7月经营报告（2018-07-01 至 2018-07-31）\n\n**数据基准日**：2018-08-31　**范围**：merchant / 6560211a19b47992c3666cc44a7e94c0\n\n### 一、核心指标总览\n| 指标 | 2018-07 | 2018-06 | 环比 |\n|---|---|---|---|\n| 商品销售额（gmv） | 13481.0 ",
+  "tool_selection": "pi_model",
+  "pi_received_prompt": true,
+  "pi_active_tools": [
+    "lookup_metric_catalog",
+    "query_metrics",
+    "analyze_ops",
+    "generate_ops_report"
+  ],
+  "tools_base_url": "http://127.0.0.1:8001",
+  "requires_fastapi_listener": true,
+  "turn_id": "bd104c93540c431b8d71734b68854179",
+  "pi_started": true,
+  "outer_tool_calls": 1,
+  "stop_reason": null,
+  "tool_calls": [
+    {
+      "seq": 1,
+      "tool_name": "generate_ops_report",
+      "tool_label": "生成经营报告",
+      "status": "ok",
+      "retry_count": 0,
+      "error_kind": null,
+      "role": "merchant",
+      "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+      "related_trace_id": "3cc66f98f43941da8598eaecc93d61fb",
+      "related_analysis_id": "3d614ae7169d4148b142243a74638270",
+      "related_ticket_ids": [
+        655,
+        656,
+        657
+      ]
+    }
+  ]
+}

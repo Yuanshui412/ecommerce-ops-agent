@@ -150,7 +150,7 @@ def test_prefer_structured_keeps_failed_report_payload():
     assert out["failed_tool"] == "generate_ops_report"
 
 
-SAVED_REPORT = Path(__file__).resolve().parents[1] / "_tmp_agent" / "eval_73_Q3_report_rerun_raw.json"
+SAVED_REPORT = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "eval_73_Q3_report_rerun_raw.json"
 
 
 def _saved_report():

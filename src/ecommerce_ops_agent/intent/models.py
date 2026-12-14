@@ -15,6 +15,7 @@ class Route(str, Enum):
     unsupported = "unsupported"
     irrelevant = "irrelevant"
     execute_followup = "execute_followup"
+    report = "report"
 
 
 class Scope(BaseModel):

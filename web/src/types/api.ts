@@ -46,6 +46,8 @@ export interface AskResponse {
   sql?: string
   columns?: string[]
   rows?: Record<string, unknown>[]
+  result_shape?: string
+  tables?: Array<Record<string, unknown>>
   trace_id?: string
   analysis_id?: string
   fail_stage?: string

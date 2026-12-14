@@ -58,7 +58,7 @@ from ecommerce_ops_agent.metrics.loader import MetricCatalog, load_metric_catalo
 
 INTENT_SYSTEM = """你是电商经营问数/分析系统的意图解析器。
 只输出 JSON 对象。字段类型必须严格如下：
-- route: string，取值 query|analyze|clarify|unsupported|irrelevant|execute_followup
+- route: string，取值 query|analyze|clarify|unsupported|irrelevant|execute_followup|report
 - metrics: string 数组（口径目录中的 id，例如 ["gmv"]；不要用 sales_amount 等自造英文名）
 - time_expression: string 或 null（仅当用户原话提到时间时填写；用户未提及时必须为 null）
 - time_start / time_end: string 或 null（YYYY-MM-DD；仅用户明确给出时填写，禁止自行编造）

@@ -1,4 +1,6 @@
 import { ApprovalCard } from "@/components/ApprovalCard"
+import { ResultChart } from "@/components/ResultChart"
+import { ResultTable } from "@/components/ResultTable"
 import type { Role, ThreadTurn, TicketDecisionResponse } from "@/types/api"
 import type { ComponentProps } from "react"
 
@@ -38,6 +40,33 @@ export function AssistantTurn({
           {answer}
         </div>
       ) : null}
+
+      {response.columns?.length ? (
+        <div className="flex flex-col gap-3" data-testid="query-visuals">
+          <ResultTable columns={response.columns} rows={response.rows} />
+          <ResultChart
+            columns={response.columns}
+            rows={response.rows}
+            resultShape={typeof response.result_shape === "string" ? response.result_shape : null}
+          />
+        </div>
+      ) : null}
+
+      {Array.isArray(response.tables)
+        ? (response.tables as Array<Record<string, unknown>>).map((t, i) => (
+            <div key={i} className="flex flex-col gap-3" data-testid="report-table">
+              <ResultTable
+                columns={t.columns as string[] | undefined}
+                rows={t.rows as Record<string, unknown>[] | undefined}
+              />
+              <ResultChart
+                columns={t.columns as string[] | undefined}
+                rows={t.rows as Record<string, unknown>[] | undefined}
+                resultShape={typeof t.result_shape === "string" ? t.result_shape : null}
+              />
+            </div>
+          ))
+        : null}
 
       {findings.length ? (
         <ul className="flex flex-col gap-1.5" data-testid="findings">

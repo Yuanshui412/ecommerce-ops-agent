@@ -168,8 +168,19 @@ def looks_like_single_highest(question: str) -> bool:
     return True
 
 
+
+def looks_like_ops_report(question: str) -> bool:
+    q = question or ""
+    return bool(
+        re.search(r"(经营报告|业务报告|生成报告|出一份报告|做一份报告)", q)
+        or re.search(r"报告.*(销售额|经营|本月|上月|季度|年)", q)
+    )
+
+
 def coerce_route_for_question(question: str, route: Route) -> Route:
     """Force descriptive metric retrieval to query; keep why-questions as analyze."""
+    if looks_like_ops_report(question):
+        return Route.report
     if route == Route.analyze and looks_like_descriptive_query(question):
         return Route.query
     return route

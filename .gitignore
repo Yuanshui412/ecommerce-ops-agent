@@ -34,3 +34,5 @@ tmp/
 
 *.egg-info/
 
+# Pi local install
+tools/node_modules/

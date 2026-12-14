@@ -30,6 +30,13 @@ class Settings(BaseSettings):
     metric_catalog_path: str = Field(default="config/metrics.yaml", alias="METRIC_CATALOG_PATH")
     forbidden_terms_path: str = Field(default="config/forbidden_terms.yaml", alias="FORBIDDEN_TERMS_PATH")
 
+    # PRD 2.0 agent loop: stub (default, no real Pi model) or pi
+    agent_loop_backend: str = Field(default="pi", alias="AGENT_LOOP_BACKEND")
+    agent_loop_enabled: bool = Field(default=True, alias="AGENT_LOOP_ENABLED")
+    agent_tools_bind_host: str = Field(default="127.0.0.1", alias="AGENT_TOOLS_BIND_HOST")
+    agent_tools_base_url: str = Field(default="http://127.0.0.1:8000", alias="AGENT_TOOLS_BASE_URL")
+    agent_loop_prompt_model: bool = Field(default=True, alias="AGENT_LOOP_PROMPT_MODEL")
+
     @property
     def csv_dir(self) -> Path:
         p = Path(self.olist_csv_dir)

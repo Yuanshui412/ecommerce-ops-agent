@@ -8,7 +8,10 @@ client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
-def _clear_settings_cache():
+def _clear_settings_cache(monkeypatch):
+    monkeypatch.setenv("AGENT_LOOP_BACKEND", "stub")
+    monkeypatch.setenv("DATABASE_URL", "")
+    monkeypatch.setenv("DATABASE_URL_READONLY", "")
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()
@@ -25,7 +28,6 @@ def test_ask_unsupported_without_model(monkeypatch):
 
 
 def test_ask_clarify_without_model(monkeypatch):
-    # Must force empty key; do not depend on whatever is in .env
     monkeypatch.setenv("LLM_API_KEY", "")
     get_settings.cache_clear()
     assert get_settings().llm_api_key == ""

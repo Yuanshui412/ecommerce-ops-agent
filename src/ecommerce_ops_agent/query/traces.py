@@ -29,6 +29,12 @@ class QueryTrace:
     latency_ms: int | None
     result_preview: dict[str, Any] | None = None
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    # Agent-loop extensions (nullable / optional for older rows)
+    turn_id: str | None = None
+    pi_started: bool | None = None
+    outer_tool_calls: int | None = None
+    stop_reason: str | None = None
+    tool_calls: list[dict[str, Any]] | None = None
 
 
 def new_trace_id() -> str:
@@ -50,12 +56,15 @@ def save_query_trace(trace: QueryTrace, settings: Settings | None = None) -> Non
                 """
                 INSERT INTO agent_ops.query_traces (
                   trace_id, question, role, seller_id, intent, sql, validation,
-                  retries, status, fail_stage, latency_ms, result_preview
+                  retries, status, fail_stage, latency_ms, result_preview,
+                  turn_id, pi_started, outer_tool_calls, stop_reason, tool_calls
                 ) VALUES (
                   %(trace_id)s, %(question)s, %(role)s, %(seller_id)s,
                   %(intent)s::jsonb, %(sql)s, %(validation)s::jsonb,
                   %(retries)s, %(status)s, %(fail_stage)s, %(latency_ms)s,
-                  %(result_preview)s::jsonb
+                  %(result_preview)s::jsonb,
+                  %(turn_id)s, %(pi_started)s, %(outer_tool_calls)s, %(stop_reason)s,
+                  %(tool_calls)s::jsonb
                 )
                 ON CONFLICT (trace_id) DO UPDATE SET
                   sql = EXCLUDED.sql,
@@ -64,23 +73,51 @@ def save_query_trace(trace: QueryTrace, settings: Settings | None = None) -> Non
                   status = EXCLUDED.status,
                   fail_stage = EXCLUDED.fail_stage,
                   latency_ms = EXCLUDED.latency_ms,
-                  result_preview = EXCLUDED.result_preview
+                  result_preview = EXCLUDED.result_preview,
+                  intent = COALESCE(EXCLUDED.intent, agent_ops.query_traces.intent),
+                  turn_id = COALESCE(EXCLUDED.turn_id, agent_ops.query_traces.turn_id),
+                  pi_started = COALESCE(EXCLUDED.pi_started, agent_ops.query_traces.pi_started),
+                  outer_tool_calls = COALESCE(EXCLUDED.outer_tool_calls, agent_ops.query_traces.outer_tool_calls),
+                  stop_reason = COALESCE(EXCLUDED.stop_reason, agent_ops.query_traces.stop_reason),
+                  tool_calls = COALESCE(EXCLUDED.tool_calls, agent_ops.query_traces.tool_calls)
                 """,
                 {
                     **payload,
                     "intent": json.dumps(payload.get("intent"), ensure_ascii=False),
                     "validation": json.dumps(payload.get("validation"), ensure_ascii=False),
                     "result_preview": json.dumps(payload.get("result_preview"), ensure_ascii=False),
+                    "tool_calls": json.dumps(payload.get("tool_calls"), ensure_ascii=False),
                 },
             )
             conn.commit()
     except Exception as exc:
-        # Memory copy is retained, but a configured database must not hide a failed write.
         raise RuntimeError(f"failed to write agent_ops.query_traces: {exc}") from exc
 
 
 def get_memory_trace(trace_id: str) -> dict[str, Any] | None:
     return _MEMORY.get(trace_id)
+
+
+_QUERY_TRACE_COLS = [
+    "trace_id",
+    "question",
+    "role",
+    "seller_id",
+    "intent",
+    "sql",
+    "validation",
+    "retries",
+    "status",
+    "fail_stage",
+    "latency_ms",
+    "result_preview",
+    "created_at",
+    "turn_id",
+    "pi_started",
+    "outer_tool_calls",
+    "stop_reason",
+    "tool_calls",
+]
 
 
 def get_query_trace(trace_id: str, settings: Settings | None = None) -> dict[str, Any] | None:
@@ -94,11 +131,11 @@ def get_query_trace(trace_id: str, settings: Settings | None = None) -> dict[str
     try:
         from ecommerce_ops_agent.db import connect_app
 
+        cols_sql = ", ".join(_QUERY_TRACE_COLS)
         with connect_app(settings) as conn:
             row = conn.execute(
-                """
-                SELECT trace_id, question, role, seller_id, intent, sql, validation,
-                       retries, status, fail_stage, latency_ms, result_preview, created_at
+                f"""
+                SELECT {cols_sql}
                 FROM agent_ops.query_traces
                 WHERE trace_id = %s
                 """,
@@ -106,13 +143,7 @@ def get_query_trace(trace_id: str, settings: Settings | None = None) -> dict[str
             ).fetchone()
         if not row:
             return None
-        mapping = dict(row) if hasattr(row, "keys") else None
-        if mapping is None:
-            cols = [
-                "trace_id", "question", "role", "seller_id", "intent", "sql", "validation",
-                "retries", "status", "fail_stage", "latency_ms", "result_preview", "created_at",
-            ]
-            mapping = dict(zip(cols, row))
+        mapping = dict(row) if hasattr(row, "keys") else dict(zip(_QUERY_TRACE_COLS, row))
         return json_ready(mapping)
     except Exception:
         return None

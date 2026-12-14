@@ -1,0 +1,8 @@
+{
+  "name": "ecommerce-ops-agent-pi-tools",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "^1.10.0"
+  }
+}

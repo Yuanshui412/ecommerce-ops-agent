@@ -5,30 +5,35 @@ import { SendIcon } from "lucide-react"
 export interface ComposerProps {
   value: string
   disabled?: boolean
+  error?: string | null
   onChange: (value: string) => void
   onSubmit: () => void
 }
 
-export function Composer({ value, disabled, onChange, onSubmit }: ComposerProps) {
+export function Composer({ value, disabled, error, onChange, onSubmit }: ComposerProps) {
   return (
-    <div className="flex flex-col gap-2 rounded-xl border bg-card p-3 shadow-sm">
-      <Textarea
-        value={value}
-        disabled={disabled}
-        placeholder="例如：为什么最近一个月商品销售额下降了？追问可写「那 6 月呢」"
-        className="min-h-20"
-        onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-            e.preventDefault()
-            if (!disabled && value.trim()) onSubmit()
-          }
-        }}
-      />
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs text-muted-foreground">Ctrl/Cmd + Enter 发送。数据为 Olist 公开数据集；批准只写本地商家库，不会同步任何电商平台。</p>
-        <Button disabled={disabled || !value.trim()} onClick={onSubmit}>
-          <SendIcon data-icon="inline-start" />
+    <div className="flex flex-col gap-2 border-t bg-background p-3">
+      {error ? (
+        <p className="text-sm text-destructive" data-testid="composer-error">
+          {error}
+        </p>
+      ) : null}
+      <div className="flex items-end gap-2">
+        <Textarea
+          value={value}
+          disabled={disabled}
+          placeholder="输入问题"
+          className="min-h-12 flex-1 resize-none"
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+              e.preventDefault()
+              if (!disabled && value.trim()) onSubmit()
+            }
+          }}
+        />
+        <Button disabled={disabled || !value.trim()} onClick={onSubmit} aria-label="提问">
+          <SendIcon />
           提问
         </Button>
       </div>

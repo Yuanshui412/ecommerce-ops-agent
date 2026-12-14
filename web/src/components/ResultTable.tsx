@@ -15,10 +15,10 @@ export function ResultTable({
   rows?: Record<string, unknown>[]
 }) {
   if (!columns?.length) {
-    return <p className="text-sm text-muted-foreground">无表格</p>
+    return null
   }
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <div className="overflow-x-auto rounded-lg border" data-testid="result-table">
       <Table>
         <TableHeader>
           <TableRow>

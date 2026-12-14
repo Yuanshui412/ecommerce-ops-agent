@@ -9,10 +9,10 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { actionTypeLabel, readablePayloadEntries, ticketStatusLabel } from "@/lib/labels"
 import type { Role, Ticket, TicketDecisionResponse } from "@/types/api"
 
 export interface ApprovalCardProps {
@@ -43,6 +43,7 @@ export function ApprovalCard({
   const [busy, setBusy] = useState(false)
   const status = receipt?.ticket?.status || ticket.status || "pending_approval"
   const pending = status === "pending_approval"
+  const entries = readablePayloadEntries(ticket.payload)
 
   async function run(decision: "approve" | "reject") {
     setBusy(true)
@@ -61,20 +62,27 @@ export function ApprovalCard({
   }
 
   return (
-    <Card className="border-amber-200 bg-amber-50/40 dark:border-amber-900 dark:bg-amber-950/20">
-      <CardHeader>
-        <CardTitle className="text-base">
-          执行单 #{ticket.id} · {ticket.action_type || "(未知动作)"}
+    <Card className="border-border/80" data-testid={`ticket-${ticket.id}`}>
+      <CardHeader className="pb-2">
+        <CardTitle className="text-sm font-medium">
+          {actionTypeLabel(ticket.action_type)}
+          <span className="ml-2 font-normal text-muted-foreground">{ticketStatusLabel(status)}</span>
         </CardTitle>
-        <CardDescription className="flex flex-wrap items-center gap-2">
-          <Badge variant="secondary">{status}</Badge>
-          <span>{ticket.basis_summary || "无依据摘要"}</span>
-        </CardDescription>
+        {ticket.basis_summary ? (
+          <p className="text-sm text-muted-foreground">{ticket.basis_summary}</p>
+        ) : null}
       </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        <pre className="overflow-x-auto rounded-lg bg-zinc-950 p-3 text-xs text-zinc-100">
-          {JSON.stringify(ticket.payload || {}, null, 2)}
-        </pre>
+      <CardContent className="flex flex-col gap-3 pt-0">
+        {entries.length ? (
+          <dl className="grid gap-1 text-sm">
+            {entries.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[auto_1fr] gap-x-2">
+                <dt className="text-muted-foreground">{k}</dt>
+                <dd className="break-all">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
         {pending ? (
           <Input
             value={note}
@@ -82,30 +90,15 @@ export function ApprovalCard({
             disabled={disabled || busy}
             onChange={(e) => setNote(e.target.value)}
           />
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            状态已更新为 {status}；拒绝不写库，批准仅写本地商家库。
-          </p>
-        )}
+        ) : null}
         {receipt ? (
-          <div
-            className={
-              receipt.wrote
-                ? "rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm dark:border-emerald-900 dark:bg-emerald-950/30"
-                : "rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm dark:border-rose-900 dark:bg-rose-950/30"
-            }
-            data-testid={`receipt-${ticket.id}`}
-          >
-            <p className="font-medium">回执</p>
-            <p>{receipt.message || (receipt.wrote ? "已写入本地商家库" : "未写库")}</p>
-            <pre className="mt-2 overflow-x-auto rounded bg-zinc-950 p-2 text-xs text-zinc-100">
-              {JSON.stringify(receipt, null, 2)}
-            </pre>
-          </div>
+          <p className="text-sm" data-testid={`receipt-${ticket.id}`}>
+            {receipt.message || (receipt.wrote ? "已写入本地商家库；未同步任何电商平台" : "已拒绝，未写库")}
+          </p>
         ) : null}
       </CardContent>
       {pending ? (
-        <CardFooter className="flex flex-wrap gap-2">
+        <CardFooter className="flex flex-wrap gap-2 pt-0">
           <Button
             variant="default"
             disabled={disabled || busy}
@@ -128,9 +121,9 @@ export function ApprovalCard({
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>确认批准执行单 #{ticket.id}？</AlertDialogTitle>
+            <AlertDialogTitle>确认批准？</AlertDialogTitle>
             <AlertDialogDescription>
-              批准后将写入本地商家库，不会同步任何电商平台；不会修改 Olist 原始数据。
+              批准后将写入本地商家库，不会同步任何电商平台。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

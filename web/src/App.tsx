@@ -1,12 +1,11 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 import { Composer } from "@/components/Composer"
-import { ContextBar } from "@/components/ContextBar"
+import { DetailPanel } from "@/components/DetailPanel"
+import { LeftRail } from "@/components/LeftRail"
 import { MessageThread } from "@/components/MessageThread"
-import { TracePanel } from "@/components/TracePanel"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { getAnalysis, getTrace, postAsk, postTicketDecision } from "@/lib/api"
 import { createSessionId, shouldRotateSession } from "@/lib/session"
 import type {
@@ -16,6 +15,7 @@ import type {
   TicketDecisionResponse,
   TraceSummary,
 } from "@/types/api"
+import { MenuIcon, PanelRightIcon } from "lucide-react"
 
 export default function App() {
   const [role, setRole] = useState<Role>("ops")
@@ -28,18 +28,43 @@ export default function App() {
   })
   const [question, setQuestion] = useState("")
   const [busy, setBusy] = useState(false)
-  const [status, setStatus] = useState("就绪")
+  const [composerError, setComposerError] = useState<string | null>(null)
   const [turns, setTurns] = useState<ThreadTurn[]>([])
   const [receipts, setReceipts] = useState<Record<number, TicketDecisionResponse>>({})
-  const [lastTraceId, setLastTraceId] = useState<string | null>(null)
-  const [lastAnalysisId, setLastAnalysisId] = useState<string | null>(null)
-  const [traceIdInput, setTraceIdInput] = useState("")
-  const [analysisIdInput, setAnalysisIdInput] = useState("")
-  const [traceOpen, setTraceOpen] = useState(false)
-  const [traceTitle, setTraceTitle] = useState("追踪摘要")
-  const [traceData, setTraceData] = useState<TraceSummary | AnalysisSummary | null>(null)
+  const [rightOpen, setRightOpen] = useState(false)
+  const [debugOpen, setDebugOpen] = useState(false)
+  const [selectedTurnId, setSelectedTurnId] = useState<string | null>(null)
+  const [leftSheetOpen, setLeftSheetOpen] = useState(false)
+  const [rightSheetOpen, setRightSheetOpen] = useState(false)
+  const [traceSummary, setTraceSummary] = useState<TraceSummary | AnalysisSummary | null>(null)
 
   const normalizedSeller = useMemo(() => sellerId.trim() || null, [sellerId])
+
+  const selectedTurn = useMemo(() => {
+    if (!turns.length) return null
+    if (selectedTurnId) {
+      return turns.find((t) => t.id === selectedTurnId) || turns[turns.length - 1]
+    }
+    return turns[turns.length - 1]
+  }, [turns, selectedTurnId])
+
+  useEffect(() => {
+    if (!turns.length) {
+      setSelectedTurnId(null)
+      return
+    }
+    if (!selectedTurnId || !turns.some((t) => t.id === selectedTurnId)) {
+      setSelectedTurnId(turns[turns.length - 1].id)
+    }
+  }, [turns, selectedTurnId])
+
+  function clearConversation() {
+    setTurns([])
+    setReceipts({})
+    setSelectedTurnId(null)
+    setTraceSummary(null)
+    setDebugOpen(false)
+  }
 
   function ensureSession(): string {
     const rotate = shouldRotateSession({
@@ -52,26 +77,42 @@ export default function App() {
     if (rotate) {
       next = createSessionId()
       setSessionId(next)
-      setTurns([])
-      setReceipts({})
-      setLastTraceId(null)
-      setLastAnalysisId(null)
+      clearConversation()
     }
     setPrevScope({ role, seller: normalizedSeller })
     return next
+  }
+
+  function openRightDesktop() {
+    setRightOpen(true)
+    setDebugOpen(false)
+  }
+
+  function toggleRightDesktop() {
+    if (rightOpen) {
+      setRightOpen(false)
+      setDebugOpen(false)
+    } else {
+      openRightDesktop()
+    }
+  }
+
+  function openRightMobile() {
+    setRightSheetOpen(true)
+    setDebugOpen(false)
   }
 
   async function handleAsk() {
     const q = question.trim()
     if (!q) return
     if (role === "merchant" && !sellerId.trim()) {
-      setStatus("商家角色必须填写卖家 ID")
+      setComposerError("商家角色必须填写卖家 ID")
       toast.error("商家角色必须填写卖家 ID")
       return
     }
+    setComposerError(null)
     const sid = ensureSession()
     setBusy(true)
-    setStatus("请求中…")
     try {
       const response = await postAsk({
         question: q,
@@ -80,25 +121,22 @@ export default function App() {
         as_of_date: asOfDate.trim() || null,
         session_id: sid,
       })
-      // session_id owned by client; do not overwrite from response
-      setLastTraceId(response.trace_id || null)
-      setLastAnalysisId(response.analysis_id || null)
+      const turnId = createSessionId()
       setTurns((prev) => [
         ...prev,
         {
-          id: createSessionId(),
+          id: turnId,
           question: q,
           response,
           at: new Date().toISOString(),
         },
       ])
+      setSelectedTurnId(turnId)
       setQuestion("")
-      setStatus(
-        `status=${response.status || ""} route=${response.route || ""} session=${response.session_id || sid}`,
-      )
+      // Do not auto-open right rail or debug
     } catch (err) {
       const msg = String(err)
-      setStatus(msg)
+      setComposerError(msg)
       toast.error(msg)
     } finally {
       setBusy(false)
@@ -112,7 +150,6 @@ export default function App() {
     role: Role
     seller_id: string | null
   }) {
-    setStatus("提交审批决定…")
     const body = {
       decision: args.decision,
       note: args.note,
@@ -121,118 +158,119 @@ export default function App() {
     }
     const data = await postTicketDecision(args.ticketId, body)
     setReceipts((prev) => ({ ...prev, [args.ticketId]: data }))
-    setStatus(data.message || `decision=${args.decision}`)
     toast.success(data.message || (data.wrote ? "已写入本地商家库" : "已拒绝，未写库"))
   }
 
-  async function openTrace() {
-    const id = traceIdInput.trim() || lastTraceId
-    if (!id) {
-      toast.message("暂无 trace_id，可先提问，或输入 trace_id")
-      return
-    }
-    try {
-      const data = await getTrace(id)
-      setTraceTitle(`问数追踪 ${id}`)
-      setTraceData(data)
-      setTraceOpen(true)
-      setStatus(`已加载追踪 ${id}`)
-    } catch (err) {
-      toast.error(String(err))
-      setStatus(String(err))
-    }
+  async function fetchTrace(id: string) {
+    const data = await getTrace(id)
+    setTraceSummary(data)
   }
 
-  async function openAnalysis() {
-    const id = analysisIdInput.trim() || lastAnalysisId
-    if (!id) {
-      toast.message("暂无 analysis_id，可先提问，或输入 analysis_id")
-      return
-    }
-    try {
-      const data = await getAnalysis(id)
-      setTraceTitle(`分析追踪 ${id}`)
-      setTraceData(data)
-      setTraceOpen(true)
-      setStatus(`已加载分析 ${id}`)
-    } catch (err) {
-      toast.error(String(err))
-      setStatus(String(err))
-    }
+  async function fetchAnalysis(id: string) {
+    const data = await getAnalysis(id)
+    setTraceSummary(data)
   }
+
+  const leftControls = (
+    <LeftRail
+      role={role}
+      sellerId={sellerId}
+      asOfDate={asOfDate}
+      disabled={busy}
+      onRoleChange={setRole}
+      onSellerIdChange={setSellerId}
+      onAsOfDateChange={setAsOfDate}
+    />
+  )
+
+  const detail = (
+    <DetailPanel
+      turn={selectedTurn}
+      sessionId={sessionId}
+      receipts={receipts}
+      debugOpen={debugOpen}
+      onDebugOpenChange={setDebugOpen}
+      onClose={() => {
+        setRightOpen(false)
+        setRightSheetOpen(false)
+        setDebugOpen(false)
+      }}
+      onFetchTrace={fetchTrace}
+      onFetchAnalysis={fetchAnalysis}
+      traceSummary={traceSummary}
+    />
+  )
 
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col gap-4 p-4 md:p-6">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-xl font-semibold tracking-tight">电商经营问数 / 分析 Agent</h1>
-        <p className="text-sm text-muted-foreground">
-          独立 shadcn 前端，经现有 HTTP 接口调用后端。同一浏览会话保持 session_id 支持多轮追问；切换角色或卖家会更换
-          session。数据为 Olist 公开数据集；可执行建议须人工批准后才写入本地商家库；拒绝不写库；写入不会同步任何电商平台。
-        </p>
-      </header>
+    <div className="flex h-svh w-full overflow-hidden bg-background">
+      <div className="hidden md:flex">{leftControls}</div>
 
-      <ContextBar
-        role={role}
-        sellerId={sellerId}
-        asOfDate={asOfDate}
-        sessionId={sessionId}
-        disabled={busy}
-        onRoleChange={setRole}
-        onSellerIdChange={setSellerId}
-        onAsOfDateChange={setAsOfDate}
-      />
+      <main className="flex min-w-0 flex-1 flex-col">
+        <header className="flex h-12 shrink-0 items-center justify-between border-b px-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            aria-label="打开角色与范围"
+            onClick={() => setLeftSheetOpen(true)}
+          >
+            <MenuIcon className="size-4" />
+          </Button>
+          <div className="md:flex-1" />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="hidden md:inline-flex"
+            aria-label={rightOpen ? "收起详情" : "展开详情"}
+            data-testid="toggle-right"
+            onClick={toggleRightDesktop}
+          >
+            <PanelRightIcon className="size-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            aria-label="展开详情"
+            data-testid="toggle-right-mobile"
+            onClick={openRightMobile}
+          >
+            <PanelRightIcon className="size-4" />
+          </Button>
+        </header>
 
-      <div className="flex flex-wrap items-end gap-2">
-        <div className="flex min-w-48 flex-col gap-1.5">
-          <Label htmlFor="trace_id_input">trace_id（可选）</Label>
-          <Input
-            id="trace_id_input"
-            value={traceIdInput}
-            placeholder="留空则查看最近一次"
-            disabled={busy}
-            onChange={(e) => setTraceIdInput(e.target.value)}
-          />
-        </div>
-        <Button variant="secondary" disabled={busy} onClick={() => void openTrace()}>
-          查看问数追踪
-        </Button>
-        <div className="flex min-w-48 flex-col gap-1.5">
-          <Label htmlFor="analysis_id_input">analysis_id（可选）</Label>
-          <Input
-            id="analysis_id_input"
-            value={analysisIdInput}
-            placeholder="留空则查看最近一次"
-            disabled={busy}
-            onChange={(e) => setAnalysisIdInput(e.target.value)}
-          />
-        </div>
-        <Button variant="secondary" disabled={busy} onClick={() => void openAnalysis()}>
-          查看分析追踪
-        </Button>
-        <p className="self-center text-sm text-muted-foreground" data-testid="status">
-          {status}
-        </p>
-      </div>
+        <MessageThread
+          turns={turns}
+          role={role}
+          sellerId={sellerId}
+          receipts={receipts}
+          selectedTurnId={selectedTurnId}
+          onSelectTurn={setSelectedTurnId}
+          onDecide={handleDecide}
+        />
 
-      <MessageThread
-        turns={turns}
-        role={role}
-        sellerId={sellerId}
-        receipts={receipts}
-        onDecide={handleDecide}
-      />
+        <Composer
+          value={question}
+          disabled={busy}
+          error={composerError}
+          onChange={setQuestion}
+          onSubmit={() => void handleAsk()}
+        />
+      </main>
 
-      <div className="sticky bottom-0 mt-auto bg-background/95 py-2 backdrop-blur">
-        <Composer value={question} disabled={busy} onChange={setQuestion} onSubmit={() => void handleAsk()} />
-      </div>
+      {rightOpen ? <div className="hidden md:flex">{detail}</div> : null}
 
-      <TracePanel
-        open={traceOpen}
-        onOpenChange={setTraceOpen}
-        title={traceTitle}
-        description="来自 GET /traces/{id} 或 GET /analyses/{id} 的摘要字段"
-        data={traceData}
-      />
+      <Sheet open={leftSheetOpen} onOpenChange={setLeftSheetOpen}>
+        <SheetContent side="left" className="w-72 p-0">
+          {leftControls}
+        </SheetContent>
+      </Sheet>
+
+      <Sheet open={rightSheetOpen} onOpenChange={setRightSheetOpen}>
+        <SheetContent side="right" className="w-full max-w-sm p-0 sm:max-w-sm">
+          {detail}
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from "@testing-library/react"
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import App from "@/App"
@@ -91,40 +91,68 @@ beforeEach(() => {
 })
 
 async function ask(user: ReturnType<typeof userEvent.setup>, text: string) {
-  const box = screen.getByPlaceholderText(/为什么最近一个月/)
+  const box = screen.getByPlaceholderText("输入问题")
   await user.clear(box)
   await user.type(box, text)
   await user.click(screen.getByRole("button", { name: "提问" }))
 }
 
-describe("App fixtures", () => {
-  it("renders query answer, assumptions, sql and result table", async () => {
+describe("App three-column chat layout", () => {
+  it("initial render shows left controls and composer; right rail closed; no session/trace/status chrome", () => {
+    render(<App />)
+    expect(screen.getByTestId("left-rail")).toBeInTheDocument()
+    expect(screen.getByLabelText("角色")).toBeInTheDocument()
+    expect(screen.getByLabelText("角色")).toHaveTextContent("运营")
+    expect(screen.getByLabelText("角色")).not.toHaveTextContent("ops")
+    expect(screen.getByLabelText(/卖家 ID/)).toBeInTheDocument()
+    expect(screen.getByPlaceholderText("输入问题")).toBeInTheDocument()
+    expect(screen.queryByTestId("detail-panel")).not.toBeInTheDocument()
+    expect(screen.queryByText(/当前 session/)).not.toBeInTheDocument()
+    expect(screen.queryByLabelText(/trace_id/)).not.toBeInTheDocument()
+    expect(screen.queryByTestId("status")).not.toBeInTheDocument()
+    expect(screen.queryByText(/独立 shadcn 前端/)).not.toBeInTheDocument()
+  })
+
+  it("query answer stays user-facing; debug fields require expanding right then debug", async () => {
     const user = userEvent.setup()
     postAsk.mockResolvedValueOnce(queryFixture)
     render(<App />)
 
     await ask(user, "2018年7月商品销售额")
-    await waitFor(() => expect(screen.getByTestId("result-card")).toBeInTheDocument())
-    expect(screen.getAllByText(/837895.43/).length).toBeGreaterThan(0)
-    expect(screen.getByText("口径：gmv")).toBeInTheDocument()
-    expect(screen.getByTestId("sql")).toHaveTextContent("SELECT 1 AS gmv")
-    expect(screen.getByTestId("result-table")).toHaveTextContent("837895.43")
+    await waitFor(() => expect(screen.getByTestId("answer-text")).toHaveTextContent("837895.43"))
+    expect(screen.queryByTestId("detail-panel")).not.toBeInTheDocument()
+    expect(screen.queryByTestId("sql")).not.toBeInTheDocument()
+    expect(screen.queryByText("口径：gmv")).not.toBeInTheDocument()
+    expect(screen.queryByText(/trace-query-1/)).not.toBeInTheDocument()
+
+    await user.click(screen.getByTestId("toggle-right"))
+    const detail = await screen.findByTestId("detail-panel")
+    expect(within(detail).getByTestId("result-table")).toHaveTextContent("837895.43")
+    expect(within(detail).queryByTestId("sql")).not.toBeInTheDocument()
+
+    await user.click(within(detail).getByText("调试"))
+    expect(await within(detail).findByTestId("sql")).toHaveTextContent("SELECT 1 AS gmv")
+    expect(within(detail).getByText("口径：gmv")).toBeInTheDocument()
+    expect(within(detail).getByTestId("debug-status")).toHaveTextContent("trace_id=trace-query-1")
 
     const body = postAsk.mock.calls[0][0]
     expect(body.question).toContain("2018年7月商品销售额")
     expect(body.session_id).toBeTruthy()
   })
 
-  it("renders analyze findings, suggestions and approval card; approve payload includes role/seller", async () => {
+  it("analyze shows statements and suggestion text; approval stays in thread with role/seller", async () => {
     const user = userEvent.setup()
     postAsk.mockResolvedValueOnce(analyzeFixture)
     postTicketDecision.mockResolvedValueOnce(approveReceipt)
     render(<App />)
 
     await ask(user, "为什么销售额下降")
-    await waitFor(() => expect(screen.getByTestId("findings")).toBeInTheDocument())
-    expect(screen.getByTestId("suggestions")).toHaveTextContent("executable")
-    expect(screen.getByTestId("tickets")).toHaveTextContent("title_draft")
+    await waitFor(() => expect(screen.getByTestId("findings")).toHaveTextContent("8 月订单数低于 7 月"))
+    expect(screen.getByTestId("suggestions")).toHaveTextContent("起草标题优化草稿")
+    expect(screen.getByTestId("suggestions").textContent || "").not.toMatch(/executable/)
+    expect(screen.queryByText(/metric_id=/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/依据 findings/)).not.toBeInTheDocument()
+    expect(screen.getByTestId("tickets")).toHaveTextContent("标题草稿")
 
     await user.click(screen.getByTestId("approve-42"))
     await user.click(screen.getByRole("button", { name: "确认批准" }))
@@ -136,10 +164,12 @@ describe("App fixtures", () => {
       role: "ops",
       seller_id: null,
     })
-    expect(await screen.findByTestId("receipt-42")).toHaveTextContent("已写入本地商家库")
+    const receipt = await screen.findByTestId("receipt-42")
+    expect(receipt).toHaveTextContent("已写入本地商家库")
+    expect(receipt.querySelector("pre")).toBeNull()
   })
 
-  it("reject request includes decision/role/seller_id and shows receipt", async () => {
+  it("reject request includes decision/role/seller_id and shows receipt text only", async () => {
     const user = userEvent.setup()
     postAsk.mockResolvedValueOnce(analyzeFixture)
     postTicketDecision.mockResolvedValueOnce({
@@ -162,23 +192,27 @@ describe("App fixtures", () => {
     expect(await screen.findByTestId("receipt-42")).toHaveTextContent("未写库")
   })
 
-  it("trace panel shows summary from GET fixture", async () => {
+  it("debug panel can fetch a typed trace_id", async () => {
     const user = userEvent.setup()
     postAsk.mockResolvedValueOnce(queryFixture)
     getTrace.mockResolvedValueOnce({
-      trace_id: "trace-query-1",
+      trace_id: "trace-manual-1",
       status: "ok",
-      question: "q",
-      sql: "SELECT 1",
+      question: "manual",
     })
     render(<App />)
     await ask(user, "问数")
-    await waitFor(() => screen.getByTestId("result-card"))
-    await user.click(screen.getByRole("button", { name: "查看问数追踪" }))
-    await waitFor(() => expect(screen.getByTestId("trace-summary")).toHaveTextContent("trace-query-1"))
+    await waitFor(() => screen.getByTestId("answer-text"))
+    await user.click(screen.getByTestId("toggle-right"))
+    const detail = await screen.findByTestId("detail-panel")
+    await user.click(within(detail).getByText("调试"))
+    await user.type(within(detail).getByLabelText("trace_id"), "trace-manual-1")
+    await user.click(within(detail).getByRole("button", { name: "查问数" }))
+    await waitFor(() => expect(getTrace).toHaveBeenCalledWith("trace-manual-1"))
+    expect(await within(detail).findByTestId("trace-summary")).toHaveTextContent("trace-manual-1")
   })
 
-  it("follow-up reuses the same session_id", async () => {
+  it("follow-up reuses the same session_id and does not auto-open right rail", async () => {
     const user = userEvent.setup()
     postAsk
       .mockResolvedValueOnce({ ...queryFixture, session_id: "sess-keep" })
@@ -191,15 +225,17 @@ describe("App fixtures", () => {
     render(<App />)
 
     await ask(user, "7月销售额")
-    await waitFor(() => screen.getAllByText(/837895.43/).length)
+    await waitFor(() => screen.getByTestId("answer-text"))
+    expect(screen.queryByTestId("detail-panel")).not.toBeInTheDocument()
     await ask(user, "那 6 月呢")
     await waitFor(() => expect(postAsk).toHaveBeenCalledTimes(2))
+    expect(screen.queryByTestId("detail-panel")).not.toBeInTheDocument()
 
     expect(postAsk.mock.calls[0][0].session_id).toBe(postAsk.mock.calls[1][0].session_id)
     expect(postAsk.mock.calls[1][0].question).toContain("那 6 月呢")
   })
 
-  it("changing seller rotates session_id", async () => {
+  it("changing seller rotates session_id and clears the thread", async () => {
     const user = userEvent.setup()
     postAsk
       .mockResolvedValueOnce({ ...queryFixture, session_id: "sess-a" })
@@ -212,6 +248,7 @@ describe("App fixtures", () => {
     await ask(user, "A 的问题")
     await waitFor(() => expect(postAsk).toHaveBeenCalledTimes(1))
     const firstSession = postAsk.mock.calls[0][0].session_id as string
+    expect(screen.getByTestId("answer-text")).toBeInTheDocument()
 
     await user.clear(seller)
     await user.type(seller, "seller-B")
@@ -221,19 +258,18 @@ describe("App fixtures", () => {
 
     expect(secondSession).not.toBe(firstSession)
     expect(postAsk.mock.calls[1][0].seller_id).toBe("seller-B")
+    expect(screen.queryByText(/A 的问题/)).not.toBeInTheDocument()
+    expect(screen.getByText("B 的问题")).toBeInTheDocument()
   })
 
-  it("can open a typed trace_id without a previous ask", async () => {
+  it("blocks merchant ask without seller id", async () => {
     const user = userEvent.setup()
-    getTrace.mockResolvedValueOnce({
-      trace_id: "trace-manual-1",
-      status: "ok",
-      question: "manual",
-    })
     render(<App />)
-    await user.type(screen.getByLabelText(/trace_id/), "trace-manual-1")
-    await user.click(screen.getByRole("button", { name: "查看问数追踪" }))
-    await waitFor(() => expect(getTrace).toHaveBeenCalledWith("trace-manual-1"))
-    expect(await screen.findByTestId("trace-summary")).toHaveTextContent("trace-manual-1")
+    // open role select - click trigger then merchant
+    await user.click(screen.getByLabelText("角色"))
+    await user.click(await screen.findByRole("option", { name: "商家" }))
+    await ask(user, "我的销售额")
+    expect(postAsk).not.toHaveBeenCalled()
+    expect(screen.getByTestId("composer-error")).toHaveTextContent("卖家 ID")
   })
 })

@@ -6,6 +6,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { columnLabel, formatDisplayNumber } from "@/lib/labels"
 
 export function ResultTable({
   columns,
@@ -23,7 +24,7 @@ export function ResultTable({
         <TableHeader>
           <TableRow>
             {columns.map((c) => (
-              <TableHead key={c}>{c}</TableHead>
+              <TableHead key={c}>{columnLabel(c)}</TableHead>
             ))}
           </TableRow>
         </TableHeader>
@@ -43,6 +44,7 @@ export function ResultTable({
 
 function formatCell(v: unknown): string {
   if (v == null) return ""
+  if (typeof v === "number") return formatDisplayNumber(v)
   if (typeof v === "object") return JSON.stringify(v)
   return String(v)
 }

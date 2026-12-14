@@ -16,6 +16,11 @@ import {
   pickAxes,
   pickGroupedBarKeys,
 } from "@/lib/chartShape"
+import { columnLabel } from "@/lib/labels"
+
+const SERIES_A = "var(--primary)"
+const SERIES_B = "var(--chart-3)"
+const CHART_FRAME = "min-h-[220px] overflow-hidden rounded-xl border bg-card px-1"
 
 export function ResultChart({
   columns,
@@ -44,7 +49,7 @@ export function ResultChart({
       }))
       return (
         <ChartContainer
-          className="min-h-[220px]"
+          className={CHART_FRAME}
           data-testid="result-chart"
           data-chart-kind="grouped_bar"
           data-x-key={xKey}
@@ -58,7 +63,7 @@ export function ResultChart({
               <XAxis dataKey={xKey} tickLine={false} axisLine={false} />
               <YAxis tickLine={false} axisLine={false} width={48} />
               <Tooltip />
-              <Bar dataKey={yKey} fill="hsl(var(--primary))" radius={4} />
+              <Bar dataKey={yKey} fill={SERIES_A} radius={4} name={columnLabel(yKey)} />
             </BarChart>
           </ResponsiveContainer>
         </ChartContainer>
@@ -71,12 +76,12 @@ export function ResultChart({
       [yB]: toNumber(r[yB]),
     }))
     return (
-      <ChartContainer
-        className="min-h-[220px]"
-        data-testid="result-chart"
-        data-chart-kind={kind}
-        data-x-key={xKey}
-        data-y-keys={uniqueY.join(",")}
+    <ChartContainer
+      className={CHART_FRAME}
+      data-testid="result-chart"
+      data-chart-kind={kind}
+      data-x-key={xKey}
+      data-y-keys={uniqueY.join(",")}
         data-series-count={String(uniqueY.length)}
       >
         <ResponsiveContainer width="100%" height="100%">
@@ -85,8 +90,8 @@ export function ResultChart({
             <XAxis dataKey={xKey} tickLine={false} axisLine={false} />
             <YAxis tickLine={false} axisLine={false} width={48} />
             <Tooltip />
-            <Bar dataKey={yA} fill="hsl(var(--primary))" radius={4} name={yA} />
-            <Bar dataKey={yB} fill="hsl(var(--muted-foreground))" radius={4} name={yB} />
+            <Bar dataKey={yA} fill={SERIES_A} radius={4} name={columnLabel(yA)} />
+            <Bar dataKey={yB} fill={SERIES_B} radius={4} name={columnLabel(yB)} />
           </BarChart>
         </ResponsiveContainer>
       </ChartContainer>
@@ -101,7 +106,7 @@ export function ResultChart({
 
   return (
     <ChartContainer
-      className="min-h-[220px]"
+      className={CHART_FRAME}
       data-testid="result-chart"
       data-chart-kind={kind}
       data-x-key={xKey}
@@ -114,7 +119,14 @@ export function ResultChart({
             <XAxis dataKey={xKey} tickLine={false} axisLine={false} />
             <YAxis tickLine={false} axisLine={false} width={48} />
             <Tooltip />
-            <Line type="monotone" dataKey={yKey} stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
+            <Line
+              type="monotone"
+              dataKey={yKey}
+              stroke={SERIES_A}
+              strokeWidth={2}
+              dot={false}
+              name={columnLabel(yKey)}
+            />
           </LineChart>
         ) : (
           <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
@@ -122,7 +134,7 @@ export function ResultChart({
             <XAxis dataKey={xKey} tickLine={false} axisLine={false} />
             <YAxis tickLine={false} axisLine={false} width={48} />
             <Tooltip />
-            <Bar dataKey={yKey} fill="hsl(var(--primary))" radius={4} />
+            <Bar dataKey={yKey} fill={SERIES_A} radius={4} name={columnLabel(yKey)} />
           </BarChart>
         )}
       </ResponsiveContainer>

@@ -1,5 +1,5 @@
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import {
   Select,
   SelectContent,
@@ -8,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Separator } from "@/components/ui/separator"
 import type { Role } from "@/types/api"
 
 export interface LeftRailProps {
@@ -31,13 +32,22 @@ export function LeftRail({
 }: LeftRailProps) {
   return (
     <aside
-      className="flex h-full w-64 shrink-0 flex-col gap-4 border-r bg-background p-4"
+      className="flex h-full w-64 shrink-0 flex-col gap-4 border-r border-sidebar-border bg-sidebar p-4 text-sidebar-foreground"
       data-testid="left-rail"
     >
-      <h1 className="text-sm font-semibold tracking-tight">电商经营 Agent</h1>
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="role">角色</Label>
+      <div className="flex items-center gap-2">
+        <div className="flex size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sm font-medium text-sidebar-primary-foreground">
+          营
+        </div>
+        <div className="flex min-w-0 flex-col">
+          <h1 className="text-sm font-medium">电商经营</h1>
+          <p className="text-xs text-muted-foreground">问数、分析、审批</p>
+        </div>
+      </div>
+      <Separator />
+      <FieldGroup className="gap-4">
+        <Field data-disabled={disabled ? true : undefined}>
+          <FieldLabel htmlFor="role">角色</FieldLabel>
           <Select
             value={role}
             onValueChange={(v) => {
@@ -55,9 +65,9 @@ export function LeftRail({
               </SelectGroup>
             </SelectContent>
           </Select>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="seller_id">卖家 ID{role === "merchant" ? "（必填）" : ""}</Label>
+        </Field>
+        <Field data-disabled={disabled ? true : undefined}>
+          <FieldLabel htmlFor="seller_id">卖家 ID{role === "merchant" ? "（必填）" : ""}</FieldLabel>
           <Input
             id="seller_id"
             value={sellerId}
@@ -65,9 +75,10 @@ export function LeftRail({
             disabled={disabled}
             onChange={(e) => onSellerIdChange(e.target.value)}
           />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="as_of_date">基准日</Label>
+          {role === "merchant" ? null : <FieldDescription>留空表示全平台</FieldDescription>}
+        </Field>
+        <Field data-disabled={disabled ? true : undefined}>
+          <FieldLabel htmlFor="as_of_date">基准日</FieldLabel>
           <Input
             id="as_of_date"
             value={asOfDate}
@@ -75,8 +86,9 @@ export function LeftRail({
             disabled={disabled}
             onChange={(e) => onAsOfDateChange(e.target.value)}
           />
-        </div>
-      </div>
+          <FieldDescription>相对时间按这一天解释</FieldDescription>
+        </Field>
+      </FieldGroup>
     </aside>
   )
 }

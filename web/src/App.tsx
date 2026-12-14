@@ -4,8 +4,10 @@ import { Composer } from "@/components/Composer"
 import { DetailPanel } from "@/components/DetailPanel"
 import { LeftRail } from "@/components/LeftRail"
 import { MessageThread } from "@/components/MessageThread"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent } from "@/components/ui/sheet"
+import { Separator } from "@/components/ui/separator"
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { getAnalysis, getTrace, postAsk, postTicketDecision } from "@/lib/api"
 import { createSessionId, shouldRotateSession } from "@/lib/session"
 import type {
@@ -102,10 +104,11 @@ export default function App() {
     setDebugOpen(false)
   }
 
-  async function handleAsk() {
-    const q = question.trim()
+  async function handleAsk(raw?: string) {
+    const q = (raw ?? question).trim()
     if (!q) return
     if (role === "merchant" && !sellerId.trim()) {
+      setQuestion(q)
       setComposerError("商家角色必须填写卖家 ID")
       toast.error("商家角色必须填写卖家 ID")
       return
@@ -137,6 +140,7 @@ export default function App() {
     } catch (err) {
       const msg = String(err)
       setComposerError(msg)
+      if (raw) setQuestion(q)
       toast.error(msg)
     } finally {
       setBusy(false)
@@ -201,12 +205,17 @@ export default function App() {
     />
   )
 
+  const headerTitle =
+    busy && question.trim() ? question.trim() : (turns[turns.length - 1]?.question ?? "新对话")
+  const scopeLabel =
+    role === "merchant" ? normalizedSeller || "未填卖家" : normalizedSeller || "全平台"
+
   return (
     <div className="flex h-svh w-full overflow-hidden bg-background">
       <div className="hidden md:flex">{leftControls}</div>
 
       <main className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-12 shrink-0 items-center justify-between border-b px-2">
+        <header className="flex h-12 shrink-0 items-center gap-2 px-3">
           <Button
             variant="ghost"
             size="icon"
@@ -214,9 +223,11 @@ export default function App() {
             aria-label="打开角色与范围"
             onClick={() => setLeftSheetOpen(true)}
           >
-            <MenuIcon className="size-4" />
+            <MenuIcon />
           </Button>
-          <div className="md:flex-1" />
+          <p className="min-w-0 flex-1 truncate text-sm font-medium">{headerTitle}</p>
+          <Badge variant="secondary">{role === "merchant" ? "商家" : "运营"}</Badge>
+          <span className="hidden max-w-36 truncate text-xs text-muted-foreground md:inline">{scopeLabel}</span>
           <Button
             variant="ghost"
             size="icon"
@@ -225,7 +236,7 @@ export default function App() {
             data-testid="toggle-right"
             onClick={toggleRightDesktop}
           >
-            <PanelRightIcon className="size-4" />
+            <PanelRightIcon />
           </Button>
           <Button
             variant="ghost"
@@ -235,9 +246,10 @@ export default function App() {
             data-testid="toggle-right-mobile"
             onClick={openRightMobile}
           >
-            <PanelRightIcon className="size-4" />
+            <PanelRightIcon />
           </Button>
         </header>
+        <Separator />
 
         <MessageThread
           turns={turns}
@@ -245,8 +257,10 @@ export default function App() {
           sellerId={sellerId}
           receipts={receipts}
           selectedTurnId={selectedTurnId}
+          pending={busy}
           onSelectTurn={setSelectedTurnId}
           onDecide={handleDecide}
+          onPrompt={(text) => void handleAsk(text)}
         />
 
         <Composer
@@ -262,12 +276,14 @@ export default function App() {
 
       <Sheet open={leftSheetOpen} onOpenChange={setLeftSheetOpen}>
         <SheetContent side="left" className="w-72 p-0">
+          <SheetTitle className="sr-only">角色与范围</SheetTitle>
           {leftControls}
         </SheetContent>
       </Sheet>
 
       <Sheet open={rightSheetOpen} onOpenChange={setRightSheetOpen}>
         <SheetContent side="right" className="w-full max-w-sm p-0 sm:max-w-sm">
+          <SheetTitle className="sr-only">详情</SheetTitle>
           {detail}
         </SheetContent>
       </Sheet>

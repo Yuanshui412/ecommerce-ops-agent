@@ -127,7 +127,7 @@ describe("App three-column chat layout", () => {
 
     await user.click(screen.getByTestId("toggle-right"))
     const detail = await screen.findByTestId("detail-panel")
-    expect(within(detail).getByTestId("result-table")).toHaveTextContent("837895.43")
+    expect(within(detail).getByTestId("result-table")).toHaveTextContent("837,895.43")
     expect(within(detail).queryByTestId("sql")).not.toBeInTheDocument()
 
     await user.click(within(detail).getByText("调试"))
@@ -259,7 +259,7 @@ describe("App three-column chat layout", () => {
     expect(secondSession).not.toBe(firstSession)
     expect(postAsk.mock.calls[1][0].seller_id).toBe("seller-B")
     expect(screen.queryByText(/A 的问题/)).not.toBeInTheDocument()
-    expect(screen.getByText("B 的问题")).toBeInTheDocument()
+    expect(screen.getAllByText("B 的问题").length).toBeGreaterThan(0)
   })
 
   it("blocks merchant ask without seller id", async () => {

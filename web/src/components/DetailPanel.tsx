@@ -1,6 +1,7 @@
 import { DebugPanel } from "@/components/DebugPanel"
 import { ResultChart } from "@/components/ResultChart"
 import { ResultTable } from "@/components/ResultTable"
+import { ScalarResult } from "@/components/ScalarResult"
 import { actionTypeLabel, readablePayloadEntries } from "@/lib/labels"
 import type { AnalysisSummary, ThreadTurn, TicketDecisionResponse, TraceSummary } from "@/types/api"
 import { XIcon } from "lucide-react"
@@ -53,6 +54,7 @@ export function DetailPanel({
             <>
               {hasTable ? (
                 <section className="flex flex-col gap-3">
+                  <ScalarResult columns={response?.columns} rows={response?.rows} />
                   <ResultTable columns={response?.columns} rows={response?.rows} />
                   <ResultChart
                     columns={response?.columns}

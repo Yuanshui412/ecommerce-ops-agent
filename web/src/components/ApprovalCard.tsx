@@ -9,8 +9,17 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { actionTypeLabel, readablePayloadEntries, ticketStatusLabel } from "@/lib/labels"
 import type { Role, Ticket, TicketDecisionResponse } from "@/types/api"
@@ -62,15 +71,13 @@ export function ApprovalCard({
   }
 
   return (
-    <Card className="border-border/80" data-testid={`ticket-${ticket.id}`}>
-      <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-medium">
-          {actionTypeLabel(ticket.action_type)}
-          <span className="ml-2 font-normal text-muted-foreground">{ticketStatusLabel(status)}</span>
-        </CardTitle>
-        {ticket.basis_summary ? (
-          <p className="text-sm text-muted-foreground">{ticket.basis_summary}</p>
-        ) : null}
+    <Card size="sm" data-testid={`ticket-${ticket.id}`}>
+      <CardHeader>
+        <CardTitle>{actionTypeLabel(ticket.action_type)}</CardTitle>
+        <CardAction>
+          <Badge variant={statusBadgeVariant(status)}>{ticketStatusLabel(status)}</Badge>
+        </CardAction>
+        {ticket.basis_summary ? <CardDescription>{ticket.basis_summary}</CardDescription> : null}
       </CardHeader>
       <CardContent className="flex flex-col gap-3 pt-0">
         {entries.length ? (
@@ -98,7 +105,7 @@ export function ApprovalCard({
         ) : null}
       </CardContent>
       {pending ? (
-        <CardFooter className="flex flex-wrap gap-2 pt-0">
+        <CardFooter className="flex-wrap gap-2">
           <Button
             variant="default"
             disabled={disabled || busy}
@@ -142,4 +149,10 @@ export function ApprovalCard({
       </AlertDialog>
     </Card>
   )
+}
+
+function statusBadgeVariant(status: string): "outline" | "secondary" | "destructive" {
+  if (status === "rejected") return "destructive"
+  if (status === "executed") return "secondary"
+  return "outline"
 }
